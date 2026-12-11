@@ -1,4 +1,4 @@
-# План запису відео: що відкривати і що робити (≈ 11–12 хв)
+﻿# План запису відео: що відкривати і що робити (≈ 11–12 хв)
 
 Це робочий список для запису екрана в OBS. Текст озвучки — у `Documentation/Video_Script.md`; тут — **що саме відкрито на екрані** у кожен момент.
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | 0:00–0:40 | GitHub: головна сторінка репозиторію, папки Database, DataGeneration, SSIS_Projects, SSAS_Projects, SSRS_Projects, Documentation | Прокрутити README до таблиці етапів. Якщо репозиторій ще не створено — показати цю папку у Провіднику. |
 | 0:40–2:10 | SSMS → `Demo_DB_for_Video.sql` | Показати скрипт зверху вниз, натиснути **Execute (F5)**. Показати: (1) кількість рядків у таблицях, (2) помилка 50001 — відпустка, що перетинається, відхилена тригером, (3) результат процедури `usp_Report_DepartmentEmployees`. У Object Explorer розгорнути HR_OLTP → Tables, Triggers, Programmability. |
-| 2:10–4:00 | Visual Studio → SSIS | Відкрити `00_Master.dtsx` (Sequence «Виміри» → «Факти», Script Task). Далі `02_Dimensions.dtsx` (Data Flow зі SCD), `03_FactPayroll.dtsx` (Foreach Loop по роках і Data Flow з Lookup). За бажанням запустити пакет (F5) і показати зелені блоки; повний запуск ≈ 3,5 хв, тому краще запускати повторний (≈ 20 с). |
+| 2:10–4:00 | Visual Studio → SSIS | Відкрити `00_Master.dtsx` (два Sequence Container: виміри, потім факти; Script Task). Далі `02_Dimensions.dtsx` (Data Flow зі SCD), `03_FactPayroll.dtsx` (Foreach Loop по роках і Data Flow з Lookup). За бажанням запустити пакет (F5) і показати зелені блоки; повний запуск ≈ 3,5 хв, тому краще запускати повторний (≈ 20 с). |
 | 4:00–6:00 | Visual Studio → `HR_OLAP.sln` | Відкрити куб «Кадри»: вкладки Cube Structure, Calculations (MDX-обчислення, зокрема ковзне середнє), KPIs, Partitions (три партиції), Aggregations. |
 | 6:00–6:40 | SSMS → Connect → **Analysis Services** `.\LOCALHOST`, база HR_OLAP | Відкрити `SSAS_Projects/MDX_Queries/01_DEMO_MDX.mdx` і виконати 1–2 запити (фонд оплати праці за роками, KPI). Потім `02_MDX_MEASURES_MOVING_AVG.mdx` — ковзне середнє. |
 | 6:40–9:00 | Visual Studio → `HR_Reports.sln` | Для кожного звіту відкрити .rdl і вкладку **Preview**: 01 (змінити параметр відділу, View Report), 02 (відпустки, ROLLUP), 03 (довідка), 04 (відділи з керівниками), 05 (плинність), 06 (дашборд), 07 (дані з куба, клік по року), якщо вдасться. Якщо Preview не відкривається — показати готові картинки з `Documentation/screenshots` (19–25). |
