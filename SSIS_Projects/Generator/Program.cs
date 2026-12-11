@@ -38,6 +38,7 @@ namespace HrEtlGenerator
             bool ok = true;
             foreach (var p in packages)
             {
+                StdNames.Apply(p);   // стандартні імена об'єктів SSIS (Execute SQL Task, Data Flow Task...)
                 string file = Path.Combine(ProjectDir, p.Name + ".dtsx");
                 app.SaveToXml(file, p, null);
                 var ev = new Events();
@@ -83,7 +84,7 @@ namespace HrEtlGenerator
             // Журнал SSIS у таблиці dbo.sysssislog (HR_DW)
             LogProviderInfo lpi = app.LogProviderInfos.Cast<LogProviderInfo>().First(x => x.Name.Contains("SQL Server") && !x.Name.Contains("Profiler"));
             LogProvider lp = p.LogProviders.Add(lpi.CreationName);
-            lp.Name = "Журнал SSIS (SQL Server)";
+            lp.Name = "SSIS log provider for SQL Server";
             lp.ConfigString = dw.Name;
             p.LoggingMode = DTSLoggingMode.Enabled;
             p.LoggingOptions.EventFilterKind = DTSEventFilterKind.Inclusion;
@@ -137,7 +138,7 @@ namespace HrEtlGenerator
 
             // Flat File -> ukraine_holidays.csv
             ConnectionManager ff = p.Connections.Add("FLATFILE");
-            ff.Name = "Свята (CSV)";
+            ff.Name = "Holidays_CSV";
             ff.Description = "Державні свята України, UTF-8, роздільник ;";
             ff.ConnectionString = Path.Combine(DataDir, "ukraine_holidays.csv");
             ff.Properties["Format"].SetValue(ff, "Delimited");

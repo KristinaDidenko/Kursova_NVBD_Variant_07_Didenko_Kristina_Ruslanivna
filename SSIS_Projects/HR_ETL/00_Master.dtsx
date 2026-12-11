@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/7/2026 3:35:27 AM"
+  DTS:CreationDate="12/12/2026 12:12:18 AM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DESKTOP-0M85775"
   DTS:CreatorName="Kursova NVBD, Variant 7"
   DTS:Description="Головний пакет: запускає всі пакети ETL у правильному порядку"
-  DTS:DTSID="{A22CD104-FAC2-418E-BB8B-EC15EA3F20AD}"
+  DTS:DTSID="{30685F17-53B2-433E-862D-B7A841E54439}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="16.0.1000.6"
   DTS:LocaleID="1058"
   DTS:ObjectName="00_Master"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{44C73250-58DE-4377-A616-2C4261E892C3}">
+  DTS:VersionGUID="{CBF79C8B-DACF-41EC-AE94-4AFC0F137DE7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[HR_DW]"
       DTS:CreationName="OLEDB"
       DTS:Description="Приймач: сховище даних"
-      DTS:DTSID="{A1EE6789-7D6C-45E9-8B03-82B628B278F2}"
+      DTS:DTSID="{46AF5E9F-1F69-4201-A3F1-E2AA55297ACE}"
       DTS:ObjectName="HR_DW">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -33,7 +33,7 @@
       DTS:refId="Package.ConnectionManagers[HR_OLTP]"
       DTS:CreationName="OLEDB"
       DTS:Description="Джерело: OLTP-база обліку кадрів"
-      DTS:DTSID="{4E06EA56-06CC-491E-AA76-FFDF4155AC49}"
+      DTS:DTSID="{202E0623-1069-470F-988F-832A520CC372}"
       DTS:ObjectName="HR_OLTP">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -47,8 +47,8 @@
     <DTS:LogProvider
       DTS:ConfigString="HR_DW"
       DTS:CreationName="Microsoft.LogProviderSQLServer"
-      DTS:DTSID="{088BCBCF-ED81-433C-A7BF-6739B373CC87}"
-      DTS:ObjectName="Журнал SSIS (SQL Server)">
+      DTS:DTSID="{D6222EB0-59B8-4A43-ABE6-49F8833A7A6E}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
       <DTS:ObjectData>
         <InnerObject />
       </DTS:ObjectData>
@@ -57,7 +57,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{A499A8F7-2F3B-450E-9D05-9B0F7A826D76}"
+      DTS:DTSID="{334A685A-F248-4128-9E48-73A84784D588}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LogID">
@@ -66,16 +66,16 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{25B0B62A-5C1D-4D46-8EE1-0E52BFA9E93D}"
+      DTS:DTSID="{B1178989-87D0-4D40-9D26-013A22E7675D}"
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
       DTS:ObjectName="ReportFolder">
       <DTS:VariableValue
-        DTS:DataType="8">C:\Users\user\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ffa3cb8b-c94c-4417-9316-624b64676b7c\20cb693c-1503-47d3-8566-62191c5aac84\scratch-2026-12-06-9d85ff\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Reports</DTS:VariableValue>
+        DTS:DataType="8">C:\Users\user\nvbd\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Reports</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{00EF8B85-66C2-4FA7-97D1-EFED2D2D8817}"
+      DTS:DTSID="{1FE148B6-4308-4B29-9F85-A3E49F8C639C}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsError">
@@ -84,7 +84,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{910630AF-4ADB-4944-8327-FA7FA4C4776E}"
+      DTS:DTSID="{43E8E16F-E6B8-4B7E-AB68-3591DF4130A2}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -93,7 +93,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{AD16F580-FF64-4B74-A2E6-49A3A56F0759}"
+      DTS:DTSID="{7AB684F5-64D3-453E-ADAB-3033BCEE3502}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -102,7 +102,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{2120817A-7917-423B-B1FF-34127692AEFB}"
+      DTS:DTSID="{DDFF6773-3CFC-4FBD-8EAD-5A3518E64122}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsUpdated">
@@ -118,79 +118,23 @@
       DTS:Name="EventFilter">5,7,OnError,9,OnWarning,12,OnPreExecute,13,OnPostExecute,12,OnTaskFailed</DTS:Property>
     <DTS:SelectedLogProviders>
       <DTS:SelectedLogProvider
-        DTS:InstanceID="{088BCBCF-ED81-433C-A7BF-6739B373CC87}" />
+        DTS:InstanceID="{D6222EB0-59B8-4A43-ABE6-49F8833A7A6E}" />
     </DTS:SelectedLogProviders>
   </DTS:LoggingOptions>
   <DTS:Executables>
     <DTS:Executable
-      DTS:refId="Package\Виміри"
-      DTS:CreationName="STOCK:SEQUENCE"
-      DTS:Description="Спершу виміри — факти посилаються на їхні сурогатні ключі"
-      DTS:DTSID="{435EAA0B-71D9-47A2-940E-134235D048FD}"
-      DTS:ExecutableType="STOCK:SEQUENCE"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="Виміри">
-      <DTS:Variables />
-      <DTS:Executables>
-        <DTS:Executable
-          DTS:refId="Package\Виміри\Пакет 01_DimDate"
-          DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:Description="Execute Package Task (посилання на пакет проєкту)"
-          DTS:DTSID="{04F8A9A6-44B4-4A3C-B29B-4075CE05820C}"
-          DTS:ExecutableType="Microsoft.ExecutePackageTask"
-          DTS:LocaleID="-1"
-          DTS:ObjectName="Пакет 01_DimDate"
-          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-          <DTS:Variables />
-          <DTS:ObjectData>
-            <ExecutePackageTask>
-              <UseProjectReference>True</UseProjectReference>
-              <PackageName>01_DimDate.dtsx</PackageName>
-            </ExecutePackageTask>
-          </DTS:ObjectData>
-        </DTS:Executable>
-        <DTS:Executable
-          DTS:refId="Package\Виміри\Пакет 02_Dimensions"
-          DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:Description="Execute Package Task (посилання на пакет проєкту)"
-          DTS:DTSID="{707EB3EF-BBF0-4539-A989-FFDBB3DFD6D2}"
-          DTS:ExecutableType="Microsoft.ExecutePackageTask"
-          DTS:LocaleID="-1"
-          DTS:ObjectName="Пакет 02_Dimensions"
-          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-          <DTS:Variables />
-          <DTS:ObjectData>
-            <ExecutePackageTask>
-              <UseProjectReference>True</UseProjectReference>
-              <PackageName>02_Dimensions.dtsx</PackageName>
-            </ExecutePackageTask>
-          </DTS:ObjectData>
-        </DTS:Executable>
-      </DTS:Executables>
-      <DTS:PrecedenceConstraints>
-        <DTS:PrecedenceConstraint
-          DTS:refId="Package\Виміри.PrecedenceConstraints[{7EB2DB3B-FEAB-4A5A-BED2-CC5B13217B60\}]"
-          DTS:CreationName=""
-          DTS:DTSID="{7EB2DB3B-FEAB-4A5A-BED2-CC5B13217B60}"
-          DTS:From="Package\Виміри\Пакет 01_DimDate"
-          DTS:LogicalAnd="True"
-          DTS:ObjectName="{7EB2DB3B-FEAB-4A5A-BED2-CC5B13217B60}"
-          DTS:To="Package\Виміри\Пакет 02_Dimensions" />
-      </DTS:PrecedenceConstraints>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\Журнал - завершення"
+      DTS:refId="Package\Execute SQL Task"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="Журнал: завершення"
-      DTS:DTSID="{034DC4FA-7CA9-4C90-8706-54B7362D6BF2}"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8AE600C9-783A-4ABB-89A5-A07EC993ADC6}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Журнал - завершення"
+      DTS:ObjectName="Execute SQL Task"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{A1EE6789-7D6C-45E9-8B03-82B628B278F2}"
+          SQLTask:Connection="{46AF5E9F-1F69-4201-A3F1-E2AA55297ACE}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogEnd @LogID = ?, @Status = N'Успішно';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -202,18 +146,18 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Журнал - початок"
+      DTS:refId="Package\Execute SQL Task 1"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
-      DTS:Description="Журнал: початок"
-      DTS:DTSID="{315A2121-CB58-496D-AE66-5A331DF58DEF}"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F5ED2974-F7B6-40D6-9A9E-CD6D452D2186}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Журнал - початок"
+      DTS:ObjectName="Execute SQL Task 1"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{A1EE6789-7D6C-45E9-8B03-82B628B278F2}"
+          SQLTask:Connection="{46AF5E9F-1F69-4201-A3F1-E2AA55297ACE}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStart @PackageName = ?, @ExecutionID = ?;"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -235,42 +179,33 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Звіт ETL і звірка даних"
+      DTS:refId="Package\Script Task"
       DTS:CreationName="Microsoft.ScriptTask"
-      DTS:Description="Script Task (C#): звіт про виконання ETL і звірка кількості рядків OLTP ↔ DW"
-      DTS:DTSID="{91B0AAB8-BE56-43A5-981D-CF912D506343}"
+      DTS:Description="Script Task"
+      DTS:DTSID="{3361FE0D-A8AE-4699-AD5A-49B37963FEDB}"
       DTS:ExecutableType="Microsoft.ScriptTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Звіт ETL і звірка даних"
+      DTS:ObjectName="Script Task"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <ScriptProject
-          Name="ST_6f7f8b29a3654c5fb1e6ca264cbedc34"
+          Name="ST_fe74ed3986684d76bac570bc56998f1f"
           VSTAMajorVersion="16"
           VSTAMinorVersion="0"
           Language="CSharp"
           ReadOnlyVariables="User::LogID,User::ReportFolder">
           <ProjectItem
-            Name="Properties\AssemblyInfo.cs"
-            Encoding="UTF8"><![CDATA[using System.Reflection;
-using System.Runtime.InteropServices;
-
-[assembly: AssemblyTitle("ST_6f7f8b29a3654c5fb1e6ca264cbedc34")]
-[assembly: AssemblyDescription("Звіт про виконання ETL (курсова НВБД, варіант 7)")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: ComVisible(false)]]]></ProjectItem>
-          <ProjectItem
-            Name="ST_6f7f8b29a3654c5fb1e6ca264cbedc34.csproj"
+            Name="ST_fe74ed3986684d76bac570bc56998f1f.csproj"
             Encoding="UTF8"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{700A3697-4763-4FBA-B4A4-2A80AE4A85A2}</ProjectGuid>
+    <ProjectGuid>{974C5C1B-8D94-4DB9-A01E-78C4EDA149C4}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <RootNamespace>ST_6f7f8b29a3654c5fb1e6ca264cbedc34</RootNamespace>
-    <AssemblyName>ST_6f7f8b29a3654c5fb1e6ca264cbedc34</AssemblyName>
+    <RootNamespace>ST_fe74ed3986684d76bac570bc56998f1f</RootNamespace>
+    <AssemblyName>ST_fe74ed3986684d76bac570bc56998f1f</AssemblyName>
     <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
     <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
   </PropertyGroup>
@@ -298,6 +233,15 @@ using System.Runtime.InteropServices;
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>]]></ProjectItem>
           <ProjectItem
+            Name="Properties\AssemblyInfo.cs"
+            Encoding="UTF8"><![CDATA[using System.Reflection;
+using System.Runtime.InteropServices;
+
+[assembly: AssemblyTitle("ST_fe74ed3986684d76bac570bc56998f1f")]
+[assembly: AssemblyDescription("Звіт про виконання ETL (курсова НВБД, варіант 7)")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: ComVisible(false)]]]></ProjectItem>
+          <ProjectItem
             Name="ScriptMain.cs"
             Encoding="UTF8"><![CDATA[#region Простори імен
 using System;
@@ -308,7 +252,7 @@ using System.Text;
 using Microsoft.SqlServer.Dts.Runtime;
 #endregion
 
-namespace ST_6f7f8b29a3654c5fb1e6ca264cbedc34
+namespace ST_fe74ed3986684d76bac570bc56998f1f
 {
     /// <summary>
     /// Звіт про виконання ETL: стан кожного пакета з etl.vw_LastRun, обсяг таблиць сховища,
@@ -424,9 +368,9 @@ namespace ST_6f7f8b29a3654c5fb1e6ca264cbedc34
     }
 }]]></ProjectItem>
           <BinaryItem
-            Name="ST_6f7f8b29a3654c5fb1e6ca264cbedc34">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+            Name="ST_fe74ed3986684d76bac570bc56998f1f">TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
-ZGUuDQ0KJAAAAAAAAABQRQAATAEDAF8NFmsAAAAAAAAAAOAAAiELAQsAACIAAAAGAAAAAAAAHkEA
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDAEJ1HGsAAAAAAAAAAOAAAiELAQsAACIAAAAGAAAAAAAAHkEA
 AAAgAAAAYAAAAAAAEAAgAAAAAgAABAAAAAAAAAAEAAAAAAAAAACgAAAAAgAAAAAAAAMAQIUAABAA
 ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAANBAAABLAAAAAGAAANADAAAAAAAAAAAAAAAAAAAA
 AAAAAIAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -480,9 +424,9 @@ iQA/A9IA6QCpBNgAwQDOBOEA8QDsBOYA8QADBe0ACQETBfYAEQEnBXMAGQFABfsAIQFOBQEB6QBb
 BQoBYQBrBT8AKQGEBVgA6QCQBRUBEQGaBVQAMQGwBUABCQA7ARMACAAIACsACAAMADAALgATAHUB
 LgALAEwBLgAjAM0BLgArANMBLgAzANwBQwA7ADAAHgFFAQSAAAABAAAAAAAAAAAAAAAAAD0AAAAQ
 AAAAAAAAAAAAAAABAG8AAAAAAAQAAAAAAAAAAAAAAAoA0wAAAAAABAAAAAAAAAAAAAAACgAHAQAA
-AAAQAAAAAAAAAAAAAAABAKQCAAAAAAMAAgAAAAA8TW9kdWxlPgBTVF82ZjdmOGIyOWEzNjU0YzVm
-YjFlNmNhMjY0Y2JlZGMzNC5kbGwAU2NyaXB0TWFpbgBTVF82ZjdmOGIyOWEzNjU0YzVmYjFlNmNh
-MjY0Y2JlZGMzNABTY3JpcHRSZXN1bHRzAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuU2NyaXB0VGFzawBN
+AAAQAAAAAAAAAAAAAAABAKQCAAAAAAMAAgAAAAA8TW9kdWxlPgBTVF9mZTc0ZWQzOTg2Njg0ZDc2
+YmFjNTcwYmM1Njk5OGYxZi5kbGwAU2NyaXB0TWFpbgBTVF9mZTc0ZWQzOTg2Njg0ZDc2YmFjNTcw
+YmM1Njk5OGYxZgBTY3JpcHRSZXN1bHRzAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuU2NyaXB0VGFzawBN
 aWNyb3NvZnQuU3FsU2VydmVyLkR0cy5UYXNrcy5TY3JpcHRUYXNrAFZTVEFSVFNjcmlwdE9iamVj
 dE1vZGVsQmFzZQBtc2NvcmxpYgBTeXN0ZW0ARW51bQBNYWluAFN5c3RlbS5UZXh0AFN0cmluZ0J1
 aWxkZXIAU3lzdGVtLkRhdGEAU3lzdGVtLkRhdGEuT2xlRGIAT2xlRGJDb25uZWN0aW9uAENoZWNr
@@ -571,13 +515,13 @@ IABSAGUAcABvAHIAdABGAGkAbABlACwAIABSAGUAcABvAHIAdABUAGUAeAB0ACkAIABWAEEATABV
 AEUAUwAgACgAPwAsACAAPwAsACAAPwApAAAFcAAxAAAFcAAyAAAFcAAzAAAhFwQyBFYEQgQgADcE
 MQQ1BEAENQQ2BDUEPQQ+BDoAIAABRSAAIAAgAHsAMAAsAC0ANQAyAH0AewAxACwAMQA2ADoATgAw
 AH0AewAyACwAMQA2ADoATgAwAH0AIAAgACAAewAzAH0AARcgBB4EFwQRBAYEFgQdBAYEIQQiBCwE
-AQVPAEsAAAAA7GwDF5hvSkC69fqCzC2+egAIiYRdzYCAzJEIt3pcVhk04IkDIAABDAAGCBINEhES
+AQVPAEsAAAAAeVlzhEN+YU+0K+srZcRqXQAIiYRdzYCAzJEIt3pcVhk04IkDIAABDAAGCBINEhES
 EQ4ODgIGCAMGEQwEAAAAAAQBAAAABCABAQ4EIAEBAgQgAQEIBCAAEjEEIAASNQUgARI5HAMgABwD
 IAAOBAAAEUEEIAEODgYAAw4ODg4FAAIODg4DIAAIAwAADgQAAQ4OBQABElEOBSABEg0OBSACAQMI
 BCAAElUFIAESWRwEIAASDQYAAg4OHRwGIAIBDhIRBCAAEmUEIAEcCAMgAAIHAAQODhwcHAYAAw4c
 HBwEIAASdQUAAg4cHAggBQEIDg4OCAQgABJ5BiACEn0OHAggAhJ9DhGAgQQgAQEcBQAAEoCNCAAD
 AQ4OEoCNCiAGAQgODg4IEAIIIAUCCA4ODgghBxECDg4IEg0SERIREmESZRJhEmUSYRKAlRFBEUEd
-HB0cBAABChwGBwMKCh0cKAEAI1NUXzZmN2Y4YjI5YTM2NTRjNWZiMWU2Y2EyNjRjYmVkYzM0AABX
+HB0cBAABChwGBwMKCh0cKAEAI1NUX2ZlNzRlZDM5ODY2ODRkNzZiYWM1NzBiYzU2OTk4ZjFmAABX
 AQBS0JfQstGW0YIg0L/RgNC+INCy0LjQutC+0L3QsNC90L3RjyBFVEwgKNC60YPRgNGB0L7QstCw
 INCd0JLQkdCULCDQstCw0YDRltCw0L3RgiA3KQAABQEAAAAACAEACAAAAAAAHgEAAQBUAhZXcmFw
 Tm9uRXhjZXB0aW9uVGhyb3dzAQD4QAAAAAAAAAAAAAAOQQAAACAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -594,13 +538,13 @@ sATUAgAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAACwAgAAAQAwADAAMAAwADAANABi
 ADAAAAB8ADEAAQBDAG8AbQBtAGUAbgB0AHMAAAAXBDIEVgRCBCAAPwRABD4EIAAyBDgEOgQ+BD0E
 MAQ9BD0ETwQgAEUAVABMACAAKAA6BEMEQARBBD4EMgQwBCAAHQQSBBEEFAQsACAAMgQwBEAEVgQw
 BD0EQgQgADcAKQAAAAAAcAAkAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQAaQBvAG4AAAAAAFMA
-VABfADYAZgA3AGYAOABiADIAOQBhADMANgA1ADQAYwA1AGYAYgAxAGUANgBjAGEAMgA2ADQAYwBi
-AGUAZABjADMANAAAADAACAABAEYAaQBsAGUAVgBlAHIAcwBpAG8AbgAAAAAAMQAuADAALgAwAC4A
-MAAAAHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAAUwBUAF8ANgBmADcAZgA4AGIAMgA5
-AGEAMwA2ADUANABjADUAZgBiADEAZQA2AGMAYQAyADYANABjAGIAZQBkAGMAMwA0AC4AZABsAGwA
+VABfAGYAZQA3ADQAZQBkADMAOQA4ADYANgA4ADQAZAA3ADYAYgBhAGMANQA3ADAAYgBjADUANgA5
+ADkAOABmADEAZgAAADAACAABAEYAaQBsAGUAVgBlAHIAcwBpAG8AbgAAAAAAMQAuADAALgAwAC4A
+MAAAAHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAAUwBUAF8AZgBlADcANABlAGQAMwA5
+ADgANgA2ADgANABkADcANgBiAGEAYwA1ADcAMABiAGMANQA2ADkAOQA4AGYAMQBmAC4AZABsAGwA
 AAAoAAIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQAAAAgAAAAeAAoAAEATwByAGkAZwBp
-AG4AYQBsAEYAaQBsAGUAbgBhAG0AZQAAAFMAVABfADYAZgA3AGYAOABiADIAOQBhADMANgA1ADQA
-YwA1AGYAYgAxAGUANgBjAGEAMgA2ADQAYwBiAGUAZABjADMANAAuAGQAbABsAAAANAAIAAEAUABy
+AG4AYQBsAEYAaQBsAGUAbgBhAG0AZQAAAFMAVABfAGYAZQA3ADQAZQBkADMAOQA4ADYANgA4ADQA
+ZAA3ADYAYgBhAGMANQA3ADAAYgBjADUANgA5ADkAOABmADEAZgAuAGQAbABsAAAANAAIAAEAUABy
 AG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAAMQAuADAALgAwAC4AMAAAADgACAABAEEAcwBzAGUA
 bQBiAGwAeQAgAFYAZQByAHMAaQBvAG4AAAAxAC4AMAAuADAALgAwAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAMAAAAIDEAAAAAAAAAAAAA
@@ -617,23 +561,79 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Факти"
+      DTS:refId="Package\Sequence Container"
       DTS:CreationName="STOCK:SEQUENCE"
-      DTS:Description="Спершу великий факт нарахувань, потім відпустки й кадрові рухи паралельно"
-      DTS:DTSID="{715708BB-27EF-441D-9D16-1138E346BF58}"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{9F57B5B1-F758-430A-83BF-9358B33B46AE}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Факти">
+      DTS:ObjectName="Sequence Container">
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package\Факти\Пакет 03_FactPayroll"
+          DTS:refId="Package\Sequence Container\Execute Package Task"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:Description="Execute Package Task (посилання на пакет проєкту)"
-          DTS:DTSID="{E799AC06-6EE1-4278-A8BC-C8C345AF33F0}"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{E5C983FF-2C80-4E11-8CFA-196973B3533B}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Пакет 03_FactPayroll"
+          DTS:ObjectName="Execute Package Task"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>01_DimDate.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute Package Task 1"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{3F3C27B3-99F2-48EC-8536-E6ABF4602BBF}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute Package Task 1"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>02_Dimensions.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{10B473F8-59A9-4BA5-80B3-09EA2F34284C\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{10B473F8-59A9-4BA5-80B3-09EA2F34284C}"
+          DTS:From="Package\Sequence Container\Execute Package Task"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{10B473F8-59A9-4BA5-80B3-09EA2F34284C}"
+          DTS:To="Package\Sequence Container\Execute Package Task 1" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Sequence Container 1"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{8C597C8D-45E7-46BE-9919-49BDBFA45647}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Sequence Container 1">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container 1\Execute Package Task 2"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{ED6D5912-8126-43B0-851A-0B1EE07B2EF0}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute Package Task 2"
           DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
           <DTS:Variables />
           <DTS:ObjectData>
@@ -644,13 +644,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
-          DTS:refId="Package\Факти\Пакет 04_FactVacation"
+          DTS:refId="Package\Sequence Container 1\Execute Package Task 3"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:Description="Execute Package Task (посилання на пакет проєкту)"
-          DTS:DTSID="{C11E211E-1C44-419A-B8F9-02717AF899AE}"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{46174A86-5272-4103-9D6F-568221BBABC0}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Пакет 04_FactVacation"
+          DTS:ObjectName="Execute Package Task 3"
           DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
           <DTS:Variables />
           <DTS:ObjectData>
@@ -661,13 +661,13 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
           </DTS:ObjectData>
         </DTS:Executable>
         <DTS:Executable
-          DTS:refId="Package\Факти\Пакет 05_FactMovement"
+          DTS:refId="Package\Sequence Container 1\Execute Package Task 4"
           DTS:CreationName="Microsoft.ExecutePackageTask"
-          DTS:Description="Execute Package Task (посилання на пакет проєкту)"
-          DTS:DTSID="{3BEFCA1F-6A26-4679-A79C-7ECC1A9B785D}"
+          DTS:Description="Execute Package Task"
+          DTS:DTSID="{2BD6DF86-27B7-407D-A9CD-F7EA90B940D4}"
           DTS:ExecutableType="Microsoft.ExecutePackageTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Пакет 05_FactMovement"
+          DTS:ObjectName="Execute Package Task 4"
           DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
           <DTS:Variables />
           <DTS:ObjectData>
@@ -680,63 +680,63 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
       </DTS:Executables>
       <DTS:PrecedenceConstraints>
         <DTS:PrecedenceConstraint
-          DTS:refId="Package\Факти.PrecedenceConstraints[{A062F2C9-1F38-425A-BDD1-C167D1483BB0\}]"
+          DTS:refId="Package\Sequence Container 1.PrecedenceConstraints[{3A83345A-A646-4244-A89A-01AC0CE5547F\}]"
           DTS:CreationName=""
-          DTS:DTSID="{A062F2C9-1F38-425A-BDD1-C167D1483BB0}"
-          DTS:From="Package\Факти\Пакет 03_FactPayroll"
+          DTS:DTSID="{3A83345A-A646-4244-A89A-01AC0CE5547F}"
+          DTS:From="Package\Sequence Container 1\Execute Package Task 2"
           DTS:LogicalAnd="True"
-          DTS:ObjectName="{A062F2C9-1F38-425A-BDD1-C167D1483BB0}"
-          DTS:To="Package\Факти\Пакет 04_FactVacation" />
+          DTS:ObjectName="{3A83345A-A646-4244-A89A-01AC0CE5547F}"
+          DTS:To="Package\Sequence Container 1\Execute Package Task 4" />
         <DTS:PrecedenceConstraint
-          DTS:refId="Package\Факти.PrecedenceConstraints[{CF5619A2-38EE-4286-B5FB-7F1506053A3F\}]"
+          DTS:refId="Package\Sequence Container 1.PrecedenceConstraints[{4AE7EACA-BBE0-45C4-B42C-571467591BB0\}]"
           DTS:CreationName=""
-          DTS:DTSID="{CF5619A2-38EE-4286-B5FB-7F1506053A3F}"
-          DTS:From="Package\Факти\Пакет 03_FactPayroll"
+          DTS:DTSID="{4AE7EACA-BBE0-45C4-B42C-571467591BB0}"
+          DTS:From="Package\Sequence Container 1\Execute Package Task 2"
           DTS:LogicalAnd="True"
-          DTS:ObjectName="{CF5619A2-38EE-4286-B5FB-7F1506053A3F}"
-          DTS:To="Package\Факти\Пакет 05_FactMovement" />
+          DTS:ObjectName="{4AE7EACA-BBE0-45C4-B42C-571467591BB0}"
+          DTS:To="Package\Sequence Container 1\Execute Package Task 3" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{5DC2DE60-A0E6-4786-B265-7DC0383938C8\}]"
+      DTS:refId="Package.PrecedenceConstraints[{7F17C9F9-B03C-41EF-9ED7-55F2D1923CE8\}]"
       DTS:CreationName=""
-      DTS:DTSID="{5DC2DE60-A0E6-4786-B265-7DC0383938C8}"
-      DTS:From="Package\Факти"
+      DTS:DTSID="{7F17C9F9-B03C-41EF-9ED7-55F2D1923CE8}"
+      DTS:From="Package\Sequence Container 1"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{5DC2DE60-A0E6-4786-B265-7DC0383938C8}"
-      DTS:To="Package\Звіт ETL і звірка даних" />
+      DTS:ObjectName="{7F17C9F9-B03C-41EF-9ED7-55F2D1923CE8}"
+      DTS:To="Package\Script Task" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{70E7B487-6310-431A-ABC5-E5A0BCB1B3E5\}]"
+      DTS:refId="Package.PrecedenceConstraints[{9307B0AC-F53C-4C4C-B803-77D7FA567E67\}]"
       DTS:CreationName=""
-      DTS:DTSID="{70E7B487-6310-431A-ABC5-E5A0BCB1B3E5}"
-      DTS:From="Package\Звіт ETL і звірка даних"
+      DTS:DTSID="{9307B0AC-F53C-4C4C-B803-77D7FA567E67}"
+      DTS:From="Package\Sequence Container"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{70E7B487-6310-431A-ABC5-E5A0BCB1B3E5}"
-      DTS:To="Package\Журнал - завершення" />
+      DTS:ObjectName="{9307B0AC-F53C-4C4C-B803-77D7FA567E67}"
+      DTS:To="Package\Sequence Container 1" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{826F0A83-B8B9-4D48-A457-4B37D191E1F5\}]"
+      DTS:refId="Package.PrecedenceConstraints[{A7FD8D26-78B1-4526-B7C8-DB8F1914513F\}]"
       DTS:CreationName=""
-      DTS:DTSID="{826F0A83-B8B9-4D48-A457-4B37D191E1F5}"
-      DTS:From="Package\Журнал - початок"
+      DTS:DTSID="{A7FD8D26-78B1-4526-B7C8-DB8F1914513F}"
+      DTS:From="Package\Script Task"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{826F0A83-B8B9-4D48-A457-4B37D191E1F5}"
-      DTS:To="Package\Виміри" />
+      DTS:ObjectName="{A7FD8D26-78B1-4526-B7C8-DB8F1914513F}"
+      DTS:To="Package\Execute SQL Task" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{DDA3C223-1FCD-4CF6-93F2-B62E0F3642AE\}]"
+      DTS:refId="Package.PrecedenceConstraints[{B02A9C7D-1EFC-4848-A374-B91AEBE2869A\}]"
       DTS:CreationName=""
-      DTS:DTSID="{DDA3C223-1FCD-4CF6-93F2-B62E0F3642AE}"
-      DTS:From="Package\Виміри"
+      DTS:DTSID="{B02A9C7D-1EFC-4848-A374-B91AEBE2869A}"
+      DTS:From="Package\Execute SQL Task 1"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{DDA3C223-1FCD-4CF6-93F2-B62E0F3642AE}"
-      DTS:To="Package\Факти" />
+      DTS:ObjectName="{B02A9C7D-1EFC-4848-A374-B91AEBE2869A}"
+      DTS:To="Package\Sequence Container" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
       DTS:refId="Package.EventHandlers[OnError]"
       DTS:CreationName="OnError"
-      DTS:DTSID="{DFA873CE-AB6E-4B27-B983-3017F1A17945}"
+      DTS:DTSID="{ABAAB8B3-204D-47FE-8F69-6D774DB42B0E}"
       DTS:EventID="0"
       DTS:EventName="OnError"
       DTS:LocaleID="-1">
@@ -744,7 +744,7 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
         <DTS:Variable
           DTS:CreationName=""
           DTS:Description="The propagate property of the event"
-          DTS:DTSID="{23BAF590-B13E-4DDA-BE50-9D46744AC4B6}"
+          DTS:DTSID="{74BF54EA-0E9F-4EBF-99FA-C82AC4B58278}"
           DTS:IncludeInDebugDump="6789"
           DTS:Namespace="System"
           DTS:ObjectName="Propagate">
@@ -754,17 +754,17 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</BinaryItem>
       </DTS:Variables>
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package.EventHandlers[OnError]\Запис помилки в etl_EventLog"
+          DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task 2"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
-          DTS:Description="Запис помилки в etl.EventLog"
-          DTS:DTSID="{22BB51F9-94E0-485C-9546-14698029FC7F}"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{0D1BD49B-9BC5-4F42-9E45-71B41190FEDD}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Запис помилки в etl_EventLog">
+          DTS:ObjectName="Execute SQL Task 2">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
-              SQLTask:Connection="{A1EE6789-7D6C-45E9-8B03-82B628B278F2}"
+              SQLTask:Connection="{46AF5E9F-1F69-4201-A3F1-E2AA55297ACE}"
               SQLTask:SqlStatementSource="INSERT INTO etl.EventLog (PackageName, SourceName, EventType, ErrorCode, Message) VALUES (?, ?, N'OnError', ?, ?);&#xA;UPDATE etl.PackageLog SET Status = N'Помилка', EndTime = SYSDATETIME() WHERE LogID = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"
