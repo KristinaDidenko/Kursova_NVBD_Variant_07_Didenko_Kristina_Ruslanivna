@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/12/2026 2:08:12 AM"
+  DTS:CreationDate="12/12/2026 2:22:25 AM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DESKTOP-0M85775"
   DTS:CreatorName="Kursova NVBD, Variant 7"
   DTS:Description="Факт відпусток: інкрементне завантаження за водяним знаком VacationID"
-  DTS:DTSID="{EC9D8A91-0F91-4EA2-93A3-5C19CE2EC3A6}"
+  DTS:DTSID="{A9BCECE4-EC2D-43E5-86F8-D2D3951FB10C}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="16.0.1000.6"
   DTS:LocaleID="1058"
   DTS:ObjectName="04_FactVacation"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{C707D883-8A7F-4E98-8E32-823D83D1E59B}">
+  DTS:VersionGUID="{9A593338-74DB-44AE-9ADE-A50C02A97B03}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,7 +20,7 @@
       DTS:refId="Package.ConnectionManagers[HR_DW]"
       DTS:CreationName="OLEDB"
       DTS:Description="Приймач: сховище даних"
-      DTS:DTSID="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+      DTS:DTSID="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
       DTS:ObjectName="HR_DW">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -33,7 +33,7 @@
       DTS:refId="Package.ConnectionManagers[HR_OLTP]"
       DTS:CreationName="OLEDB"
       DTS:Description="Джерело: OLTP-база обліку кадрів"
-      DTS:DTSID="{3513D634-E014-41A7-9F62-A4BBCBD9E69F}"
+      DTS:DTSID="{06AA7E11-2CB9-4CFD-9B36-C68CE6B354F5}"
       DTS:ObjectName="HR_OLTP">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -47,7 +47,7 @@
     <DTS:LogProvider
       DTS:ConfigString="HR_DW"
       DTS:CreationName="Microsoft.LogProviderSQLServer"
-      DTS:DTSID="{81BA0552-4EAC-47C7-995D-0F6E3A60D1EC}"
+      DTS:DTSID="{61C464D1-46EB-4B93-95C8-AEB52808A8C1}"
       DTS:ObjectName="SSIS log provider for SQL Server">
       <DTS:ObjectData>
         <InnerObject />
@@ -57,7 +57,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{10D88A41-AE1C-49CC-9F8B-68EA57DC0E20}"
+      DTS:DTSID="{6C5D6F49-4D86-4E76-81DB-1EF885D47B96}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LastVacationID">
@@ -66,7 +66,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{D078A101-9ED2-4371-A82D-DCB22EBE78E0}"
+      DTS:DTSID="{A1328E66-3BA2-49BA-B0C0-A301EF1F0B1D}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LogID">
@@ -75,7 +75,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{33252DB2-F811-4389-A2C0-41845EC4F327}"
+      DTS:DTSID="{6E3C1F7C-B791-4C88-B7B0-E847D05F99E5}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="MaxVacationID">
@@ -84,7 +84,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{7DF1E885-C01E-4DD8-B085-55881C9FC777}"
+      DTS:DTSID="{D32288ED-30A5-40D5-8C70-0B1747D73F45}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsCancelled">
@@ -93,7 +93,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{F3E7A8EF-1ED2-4B44-8450-3B3003473EB8}"
+      DTS:DTSID="{91D98967-FF7A-4B49-BF99-7A100FE55F93}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsError">
@@ -102,7 +102,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{8336F0CF-5727-4CCE-A5E3-8D58C748791D}"
+      DTS:DTSID="{099A2C34-25C9-43EA-83A9-C7ED2EB5CD00}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -111,7 +111,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{A3B07A64-5CCC-48F6-9640-3EA9326DB1AC}"
+      DTS:DTSID="{73BA07BC-41EB-454F-A4F9-373988D19E93}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -120,7 +120,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{666C66D7-D90B-4421-AFBA-2CAB1C534B30}"
+      DTS:DTSID="{798FD779-9C5F-45FD-8DB5-4788D38D9929}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsUpdated">
@@ -129,7 +129,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{F6FAF387-57CE-415B-9ACE-D7F81E60CB5F}"
+      DTS:DTSID="{7A31E3A3-7F3F-4EF0-8A68-6B25BF8D9BE5}"
       DTS:EvaluateAsExpression="True"
       DTS:Expression="&quot;SELECT v.VacationID, v.EmployeeID, v.VacationTypeID, v.StartDate, v.EndDate, v.DaysCount, v.Status, v.RequestDate, &quot; + &quot;ISNULL(ph.DepartmentID, -1) AS DepartmentID, ISNULL(ph.PositionID, -1) AS PositionID &quot; + &quot;FROM dbo.Vacations v OUTER APPLY (SELECT TOP (1) h.DepartmentID, h.PositionID FROM dbo.PositionHistory h &quot; + &quot;WHERE h.EmployeeID = v.EmployeeID AND h.StartDate &lt;= v.StartDate ORDER BY h.StartDate DESC) ph &quot; + &quot;WHERE v.VacationID &gt; &quot; + (DT_WSTR,12)@[User::LastVacationID] + &quot; AND v.VacationID &lt;= &quot; + (DT_WSTR,12)@[User::MaxVacationID]"
       DTS:IncludeInDebugDump="2345"
@@ -147,7 +147,7 @@
       DTS:Name="EventFilter">5,7,OnError,9,OnWarning,12,OnPreExecute,13,OnPostExecute,12,OnTaskFailed</DTS:Property>
     <DTS:SelectedLogProviders>
       <DTS:SelectedLogProvider
-        DTS:InstanceID="{81BA0552-4EAC-47C7-995D-0F6E3A60D1EC}" />
+        DTS:InstanceID="{61C464D1-46EB-4B93-95C8-AEB52808A8C1}" />
     </DTS:SelectedLogProviders>
   </DTS:LoggingOptions>
   <DTS:Executables>
@@ -155,7 +155,7 @@
       DTS:refId="Package\Data Flow Task"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
-      DTS:DTSID="{5E7F8021-B6C0-4731-9D5A-A8F4B564B689}"
+      DTS:DTSID="{0BBB34D2-4645-4CAC-BF60-CCC6C04E4D81}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="Data Flow Task"
@@ -3291,7 +3291,7 @@
       DTS:refId="Package\Execute SQL Task"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{D554F378-DC85-45F2-9352-6C91859BAC90}"
+      DTS:DTSID="{0B77E35E-487B-4BFC-8D0D-F0B5C81CD862}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task"
@@ -3299,7 +3299,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+          SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
           SQLTask:SqlStatementSource="DELETE FROM dbo.FactVacation WHERE VacationID &gt; ? AND VacationID &lt;= ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -3320,7 +3320,7 @@
       DTS:refId="Package\Execute SQL Task 1"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{67CE97DF-A488-4F4C-B0AD-F1F9A2DAF410}"
+      DTS:DTSID="{315C124A-9CB1-4460-A26A-8F19936ED4A3}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 1"
@@ -3328,7 +3328,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+          SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
           SQLTask:SqlStatementSource="UPDATE etl.Watermark SET LastLoadedID = ?, LastLoadTime = SYSDATETIME() WHERE TableName = N'Vacations';" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -3343,7 +3343,7 @@
       DTS:refId="Package\Execute SQL Task 2"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{44E43B65-DD32-4C06-A556-0BB92B0C4C80}"
+      DTS:DTSID="{029CFE37-3C05-42FC-8BDA-7169DD58D0DB}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 2"
@@ -3351,7 +3351,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+          SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
           SQLTask:SqlStatementSource="SELECT CAST(LastLoadedID AS INT) AS LastID FROM etl.Watermark WHERE TableName = N'Vacations';"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -3364,7 +3364,7 @@
       DTS:refId="Package\Execute SQL Task 3"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{5611CD70-259C-4D21-9137-25F179A3428B}"
+      DTS:DTSID="{75328D7B-0BB4-4E8F-8C93-CBE8F920A73D}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 3"
@@ -3372,7 +3372,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+          SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogEnd @LogID = ?, @Status = N'Успішно', @RowsRead = ?, @RowsInserted = ?, @RowsUpdated = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -3405,7 +3405,7 @@
       DTS:refId="Package\Execute SQL Task 4"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{F9A032DE-01AC-458C-B9C1-8896801D55C4}"
+      DTS:DTSID="{8446EB0E-0384-4CA3-86CA-09EC16147FE2}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 4"
@@ -3413,7 +3413,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+          SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStart @PackageName = ?, @ExecutionID = ?;"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -3438,7 +3438,7 @@
       DTS:refId="Package\Execute SQL Task 5"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{B4EEB7D6-95D2-41DE-8CDD-EB6D252B2055}"
+      DTS:DTSID="{CBC64090-1D17-4924-91C0-E275FBB4777B}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 5"
@@ -3446,7 +3446,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{3513D634-E014-41A7-9F62-A4BBCBD9E69F}"
+          SQLTask:Connection="{06AA7E11-2CB9-4CFD-9B36-C68CE6B354F5}"
           SQLTask:SqlStatementSource="SELECT ISNULL(MAX(VacationID), 0) AS MaxID FROM dbo.Vacations;"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -3458,67 +3458,67 @@
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{0543413C-3FE5-40A3-AA97-B53B0C267640\}]"
+      DTS:refId="Package.PrecedenceConstraints[{00ABDF90-B3CE-4674-891B-41879D51F04A\}]"
       DTS:CreationName=""
-      DTS:DTSID="{0543413C-3FE5-40A3-AA97-B53B0C267640}"
-      DTS:From="Package\Execute SQL Task 1"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{0543413C-3FE5-40A3-AA97-B53B0C267640}"
-      DTS:To="Package\Execute SQL Task 3" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{5624CEBC-95D8-49F8-A3EC-B80351002D76\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{5624CEBC-95D8-49F8-A3EC-B80351002D76}"
-      DTS:From="Package\Execute SQL Task"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{5624CEBC-95D8-49F8-A3EC-B80351002D76}"
-      DTS:To="Package\Data Flow Task" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{6FD918CD-321D-44FD-917B-D59078BEC598\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{6FD918CD-321D-44FD-917B-D59078BEC598}"
-      DTS:From="Package\Execute SQL Task 5"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{6FD918CD-321D-44FD-917B-D59078BEC598}"
-      DTS:To="Package\Execute SQL Task" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{97EF34D2-A9B4-43C3-AF95-B5335F1559A9\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{97EF34D2-A9B4-43C3-AF95-B5335F1559A9}"
-      DTS:From="Package\Execute SQL Task 2"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{97EF34D2-A9B4-43C3-AF95-B5335F1559A9}"
-      DTS:To="Package\Execute SQL Task 5" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{A4C1EA2B-3E80-42E8-A223-DB2B91492115\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{A4C1EA2B-3E80-42E8-A223-DB2B91492115}"
-      DTS:From="Package\Data Flow Task"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{A4C1EA2B-3E80-42E8-A223-DB2B91492115}"
-      DTS:To="Package\Execute SQL Task 1" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{E82C6E6C-4252-4759-8094-CB7499C0B8EF\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{E82C6E6C-4252-4759-8094-CB7499C0B8EF}"
+      DTS:DTSID="{00ABDF90-B3CE-4674-891B-41879D51F04A}"
       DTS:From="Package\Execute SQL Task 4"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{E82C6E6C-4252-4759-8094-CB7499C0B8EF}"
+      DTS:ObjectName="{00ABDF90-B3CE-4674-891B-41879D51F04A}"
       DTS:To="Package\Execute SQL Task 2" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{17CF024F-7728-4BCD-889F-FF8E169F2267\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{17CF024F-7728-4BCD-889F-FF8E169F2267}"
+      DTS:From="Package\Execute SQL Task 1"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{17CF024F-7728-4BCD-889F-FF8E169F2267}"
+      DTS:To="Package\Execute SQL Task 3" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1FC41ABD-5DC4-41EF-81B0-02F21039356F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1FC41ABD-5DC4-41EF-81B0-02F21039356F}"
+      DTS:From="Package\Execute SQL Task 5"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1FC41ABD-5DC4-41EF-81B0-02F21039356F}"
+      DTS:To="Package\Execute SQL Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{372AED27-F63C-4BBD-8ED3-E73BBF6EA3B4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{372AED27-F63C-4BBD-8ED3-E73BBF6EA3B4}"
+      DTS:From="Package\Execute SQL Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{372AED27-F63C-4BBD-8ED3-E73BBF6EA3B4}"
+      DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{5BB06589-16C6-4A3C-A1C9-BBCA6F89C038\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{5BB06589-16C6-4A3C-A1C9-BBCA6F89C038}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{5BB06589-16C6-4A3C-A1C9-BBCA6F89C038}"
+      DTS:To="Package\Execute SQL Task 1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{DB5B1DEF-0F05-4BDA-B805-5E8DA2261504\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{DB5B1DEF-0F05-4BDA-B805-5E8DA2261504}"
+      DTS:From="Package\Execute SQL Task 2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{DB5B1DEF-0F05-4BDA-B805-5E8DA2261504}"
+      DTS:To="Package\Execute SQL Task 5" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
       DTS:refId="Package.EventHandlers[OnError]"
       DTS:CreationName="OnError"
-      DTS:DTSID="{CC116AAA-5F90-4BE6-A4F1-6EBE682F754A}"
-      DTS:EventID="760"
+      DTS:DTSID="{D5F9BF0F-4C02-4904-905D-82A4BF687A4B}"
+      DTS:EventID="495038296"
       DTS:EventName="OnError"
       DTS:LocaleID="-1">
       <DTS:Variables>
         <DTS:Variable
           DTS:CreationName=""
           DTS:Description="The propagate property of the event"
-          DTS:DTSID="{3C0DF6B0-FAD8-43BD-B402-58642B37B73C}"
+          DTS:DTSID="{22055D18-60BE-410D-B554-72B5F5A791C3}"
           DTS:IncludeInDebugDump="6789"
           DTS:Namespace="System"
           DTS:ObjectName="Propagate">
@@ -3531,14 +3531,14 @@
           DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task 6"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
-          DTS:DTSID="{45032560-ED64-41F0-A9E3-DDC50240A29E}"
+          DTS:DTSID="{976C9D6F-BE00-49CC-A940-940FAAC628CC}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="Execute SQL Task 6">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
-              SQLTask:Connection="{47042B95-74F8-49C9-801C-03794D6BA3C8}"
+              SQLTask:Connection="{05A03C14-F91E-4C28-BD1E-F3C69942BFD7}"
               SQLTask:SqlStatementSource="INSERT INTO etl.EventLog (PackageName, SourceName, EventType, ErrorCode, Message) VALUES (?, ?, N'OnError', ?, ?);&#xA;UPDATE etl.PackageLog SET Status = N'Помилка', EndTime = SYSDATETIME() WHERE LogID = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"

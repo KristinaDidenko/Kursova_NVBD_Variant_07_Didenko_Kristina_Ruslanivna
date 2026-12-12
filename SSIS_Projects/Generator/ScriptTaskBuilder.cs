@@ -231,8 +231,8 @@ namespace ST_NAMESPACE
         // Порівнює значення з джерела і сховища; повертає 1, якщо є розбіжність
         static int Check(StringBuilder sb, OleDbConnection src, OleDbConnection dst, string title, string srcSql, string dstSql)
         {
-            long a = Convert.ToInt64(new OleDbCommand(srcSql, src) { CommandTimeout = 0 }.ExecuteScalar());
-            long b = Convert.ToInt64(new OleDbCommand(dstSql, dst) { CommandTimeout = 0 }.ExecuteScalar());
+            long a = Convert.ToInt64(new OleDbCommand(srcSql + "" OPTION (MAXDOP 1)"", src) { CommandTimeout = 0 }.ExecuteScalar());
+            long b = Convert.ToInt64(new OleDbCommand(dstSql + "" OPTION (MAXDOP 1)"", dst) { CommandTimeout = 0 }.ExecuteScalar());
             sb.AppendLine(string.Format(""   {0,-52}{1,16:N0}{2,16:N0}   {3}"", title, a, b, a == b ? ""OK"" : ""РОЗБІЖНІСТЬ""));
             return a == b ? 0 : 1;
         }
