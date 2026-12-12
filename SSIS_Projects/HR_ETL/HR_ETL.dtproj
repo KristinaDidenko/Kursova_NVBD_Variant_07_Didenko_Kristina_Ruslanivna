@@ -13,13 +13,13 @@
     <Manifest>
       <SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
         <SSIS:Properties>
-          <SSIS:Property SSIS:Name="ID">{bb0c255b-9c6e-4511-b94f-648061c81485}</SSIS:Property>
+          <SSIS:Property SSIS:Name="ID">{76021933-4194-4337-b92c-5679fb46b3bd}</SSIS:Property>
           <SSIS:Property SSIS:Name="Name">HR_ETL</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-          <SSIS:Property SSIS:Name="CreationDate">2026-12-12T00:12:28.0164538+02:00</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreationDate">2026-12-12T02:08:29.3986489+02:00</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorName">Kursova NVBD</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorComputerName">LOCAL</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">ETL облік кадрів: HR_OLTP -&gt; HR_DW</SSIS:Property>
@@ -39,13 +39,13 @@
           <SSIS:PackageInfo>
             <SSIS:PackageMetaData SSIS:Name="00_Master.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{30685F17-53B2-433E-862D-B7A841E54439}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{FCC5C4DE-0032-409F-AE10-75A2EF1BF1DB}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">00_Master</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{CBF79C8B-DACF-41EC-AE94-4AFC0F137DE7}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{382AE7F4-E6EC-4E3B-B81C-6E4F3F00447F}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Головний пакет: запускає всі пакети ETL у правильному порядку</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
@@ -54,13 +54,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="01_DimDate.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{46D144F1-015A-447C-940A-9AD42E7557B8}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{FD0BFEED-0524-47B2-87A0-EAFE3460F8DD}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">01_DimDate</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{F96A6DA4-FA65-44A5-B439-76E40B4FCD49}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{CA8B33E8-9353-4E3C-8680-2608FD7F6D1C}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Вимір «Календар»: генерація дат 2006–2026 і свята України з CSV-файлу</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
@@ -69,13 +69,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="02_Dimensions.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{F9ACDC23-22AC-4054-B8A9-3F3B3AF8BDC8}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{7A89D92B-1DAA-4743-B54C-D57699299CB4}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">02_Dimensions</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{C7C6D9A0-24B2-4B2B-9522-431E9D6AE6F6}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{AFD899AD-7C38-4954-B273-6FE8C14218B7}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Виміри: відділи, посади, типи відпусток, причини звільнення (SCD 1) і працівники (SCD 2)</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
@@ -84,13 +84,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="03_FactPayroll.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{EF4C8F0A-4FA9-4EA7-AE80-8E947E929703}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{3F96A13C-4A41-409A-80AC-452F66231249}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">03_FactPayroll</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{7F24DA63-24FB-453F-8EE1-FBBD0007D085}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{4AD122E2-E805-4B39-A707-6EFE77F91DD6}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Факт нарахувань: інкрементне завантаження по роках (Foreach Loop), агрегат ФОП</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
@@ -99,13 +99,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="04_FactVacation.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{20940EBA-FCC0-420A-A900-875A66F1E99A}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{EC9D8A91-0F91-4EA2-93A3-5C19CE2EC3A6}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">04_FactVacation</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{1664F55F-680C-412D-BBF8-B6B7BEBEA207}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{C707D883-8A7F-4E98-8E32-823D83D1E59B}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Факт відпусток: інкрементне завантаження за водяним знаком VacationID</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
@@ -114,13 +114,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="05_FactMovement.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{260B77ED-DBE9-4071-9BCB-D539BCF43D65}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{72A5F9DA-61EF-4CEF-9DA9-1A1255684101}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">05_FactMovement</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{3FE10CFC-0E9F-46CF-A77C-01D5D8093165}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{CDB53FC1-5F14-4E5F-878E-4298739CFA0D}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Факт кадрових рухів: повне перезавантаження (Union All двох джерел)</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
