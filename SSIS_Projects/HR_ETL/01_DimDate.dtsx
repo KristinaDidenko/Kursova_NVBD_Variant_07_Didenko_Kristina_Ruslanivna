@@ -1,18 +1,18 @@
 <?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/12/2026 2:22:22 AM"
+  DTS:CreationDate="12/13/2026 11:32:57 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DESKTOP-0M85775"
   DTS:CreatorName="Kursova NVBD, Variant 7"
   DTS:Description="Вимір «Календар»: генерація дат 2006–2026 і свята України з CSV-файлу"
-  DTS:DTSID="{3AEBA3BA-7555-407B-8DFB-FFAF407ED2A6}"
+  DTS:DTSID="{E47479D9-14CE-4FC6-B863-2632D054F064}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="16.0.1000.6"
   DTS:LocaleID="1058"
   DTS:ObjectName="01_DimDate"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{B3296A82-66E3-4B8E-9205-9F19B9DB694D}">
+  DTS:VersionGUID="{5DA421D5-B418-4DBA-A61E-AF1E2C580CCA}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -20,10 +20,10 @@
       DTS:refId="Package.ConnectionManagers[Holidays_CSV]"
       DTS:CreationName="FLATFILE"
       DTS:Description="Державні свята України, UTF-8, роздільник ;"
-      DTS:DTSID="{EBA58556-66E6-4B55-9001-E316D3F48FF3}"
+      DTS:DTSID="{EE7BD0D9-75E9-4FC8-A6B9-E56757FCE3E3}"
       DTS:ObjectName="Holidays_CSV">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[User::DataFolder] + "\\ukraine_holidays.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[User::HolidayFile]</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -33,7 +33,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier=""
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\user\nvbd\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Data\ukraine_holidays.csv">
+          DTS:ConnectionString="C:\Users\user\nvbd\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Data\Holidays_CSV\holidays_2006.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -42,7 +42,7 @@
               DTS:MaximumWidth="10"
               DTS:DataType="129"
               DTS:ObjectName="HolidayDate"
-              DTS:DTSID="{91F19176-253D-4F20-9D1E-0B124AAF7811}"
+              DTS:DTSID="{F83900FB-DCC9-4896-86B1-696ADF984EAC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -51,7 +51,7 @@
               DTS:MaximumWidth="200"
               DTS:DataType="129"
               DTS:ObjectName="HolidayName"
-              DTS:DTSID="{ABD8057E-A830-455C-8A72-FBC7D7A1032B}"
+              DTS:DTSID="{65F82683-A777-44F9-B255-1EC08C444171}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -61,7 +61,7 @@
       DTS:refId="Package.ConnectionManagers[HR_DW]"
       DTS:CreationName="OLEDB"
       DTS:Description="Приймач: сховище даних"
-      DTS:DTSID="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+      DTS:DTSID="{02848987-93F4-4B9A-8D02-5829B59758D3}"
       DTS:ObjectName="HR_DW">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -74,7 +74,7 @@
       DTS:refId="Package.ConnectionManagers[HR_OLTP]"
       DTS:CreationName="OLEDB"
       DTS:Description="Джерело: OLTP-база обліку кадрів"
-      DTS:DTSID="{A3950FC1-7323-41F3-9C7F-181680BC3051}"
+      DTS:DTSID="{CC6D7D35-BA08-4CF6-9CD6-052D806FE37C}"
       DTS:ObjectName="HR_OLTP">
       <DTS:ObjectData>
         <DTS:ConnectionManager
@@ -88,7 +88,7 @@
     <DTS:LogProvider
       DTS:ConfigString="HR_DW"
       DTS:CreationName="Microsoft.LogProviderSQLServer"
-      DTS:DTSID="{DB125688-5D24-4208-8598-DF0B7F304C78}"
+      DTS:DTSID="{F266DA35-1151-4871-8DCC-A27DC85A4895}"
       DTS:ObjectName="SSIS log provider for SQL Server">
       <DTS:ObjectData>
         <InnerObject />
@@ -98,7 +98,7 @@
   <DTS:Variables>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{65C1FE11-DE7C-4D36-A175-95679D094036}"
+      DTS:DTSID="{853F01F2-3D9C-47AC-9897-2D4FF9E89341}"
       DTS:IncludeInDebugDump="2345"
       DTS:Namespace="User"
       DTS:ObjectName="DataFolder">
@@ -107,7 +107,25 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{EC355A0C-BF12-4090-9685-C777719EA2C6}"
+      DTS:DTSID="{FB0D737C-1385-4C05-AD8E-91AEE500DEBA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FileRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A04A41FB-D768-4055-9649-D7F9D552E36F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="HolidayFile">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\user\nvbd\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Data\Holidays_CSV\holidays_2006.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2DA8B9AC-DC99-4596-9E17-2BE5264361F5}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="LogID">
@@ -116,7 +134,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{2C687CB2-D9C0-467F-96CE-CA3361666F94}"
+      DTS:DTSID="{E0408AEC-D7FC-4F71-89DE-1041AB6D7E43}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsError">
@@ -125,7 +143,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{72F9E4DE-6EA7-4D7D-BC1A-DF43A85185E6}"
+      DTS:DTSID="{402E891A-F369-429F-96A2-83637140FA5D}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsInserted">
@@ -134,7 +152,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{7A66E1FC-AD1A-4F11-8723-B510A87757F7}"
+      DTS:DTSID="{7C66D0C9-C539-4735-9716-CF11D028C99D}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsRead">
@@ -143,7 +161,7 @@
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
-      DTS:DTSID="{1D88F628-B231-4602-9488-452461E3208C}"
+      DTS:DTSID="{242ECF92-208E-48E4-8C5F-DB55DD900501}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
       DTS:ObjectName="RowsUpdated">
@@ -159,7 +177,7 @@
       DTS:Name="EventFilter">5,7,OnError,9,OnWarning,12,OnPreExecute,13,OnPostExecute,12,OnTaskFailed</DTS:Property>
     <DTS:SelectedLogProviders>
       <DTS:SelectedLogProvider
-        DTS:InstanceID="{DB125688-5D24-4208-8598-DF0B7F304C78}" />
+        DTS:InstanceID="{F266DA35-1151-4871-8DCC-A27DC85A4895}" />
     </DTS:SelectedLogProviders>
   </DTS:LoggingOptions>
   <DTS:Executables>
@@ -167,7 +185,7 @@
       DTS:refId="Package\Execute SQL Task"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{DB8CF642-CD8F-48F2-A503-2AB91ECD30D2}"
+      DTS:DTSID="{40444574-2624-4DB9-B253-FCEA71FEBE76}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task"
@@ -175,7 +193,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+          SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogEnd @LogID = ?, @Status = N'Успішно', @RowsRead = ?, @RowsInserted = ?, @RowsUpdated = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ParameterBinding
             SQLTask:ParameterName="0"
@@ -208,7 +226,7 @@
       DTS:refId="Package\Execute SQL Task 1"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{633BF3DF-CCE2-4A04-B554-9E9259605C58}"
+      DTS:DTSID="{AC39D72F-6EC5-4998-B773-DC2C2CA788D1}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Execute SQL Task 1"
@@ -216,7 +234,7 @@
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+          SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
           SQLTask:SqlStatementSource="EXEC etl.usp_LogStart @PackageName = ?, @ExecutionID = ?;"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -238,18 +256,18 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\Execute SQL Task 4"
+      DTS:refId="Package\Execute SQL Task 5"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
       DTS:Description="Execute SQL Task"
-      DTS:DTSID="{0CB4EB13-24CB-4F2A-A4F6-C91548913218}"
+      DTS:DTSID="{9B6EAEDA-A473-4F86-961E-1C001CF37FAC}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
-      DTS:ObjectName="Execute SQL Task 4"
+      DTS:ObjectName="Execute SQL Task 5"
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
-          SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+          SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
           SQLTask:SqlStatementSource="SELECT COUNT(*) AS Cnt FROM dbo.DimDate;"
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
@@ -262,433 +280,17 @@
       DTS:refId="Package\Sequence Container"
       DTS:CreationName="STOCK:SEQUENCE"
       DTS:Description="Sequence Container"
-      DTS:DTSID="{37ACC92A-44D7-4FB9-A654-4F6CBCDF3FED}"
+      DTS:DTSID="{0F6AAA1C-0C5C-443C-869E-0193D1A25538}"
       DTS:ExecutableType="STOCK:SEQUENCE"
       DTS:LocaleID="-1"
       DTS:ObjectName="Sequence Container">
       <DTS:Variables />
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package\Sequence Container\Data Flow Task"
-          DTS:CreationName="Microsoft.Pipeline"
-          DTS:Description="Data Flow Task"
-          DTS:DTSID="{E2D9D3D2-13A2-43AD-B862-711EA4DF6E04}"
-          DTS:ExecutableType="Microsoft.Pipeline"
-          DTS:LocaleID="-1"
-          DTS:ObjectName="Data Flow Task"
-          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-          <DTS:Variables />
-          <DTS:ObjectData>
-            <pipeline
-              defaultBufferMaxRows="20000"
-              version="1">
-              <components>
-                <component
-                  refId="Package\Sequence Container\Data Flow Task\Data Conversion"
-                  componentClassID="Microsoft.DataConvert"
-                  contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-                  description="Data Conversion"
-                  name="Data Conversion"
-                  usesDispositions="true">
-                  <inputs>
-                    <input
-                      refId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]"
-                      name="Data Conversion Input">
-                      <inputColumns>
-                        <inputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input].Columns[HolidayDate]"
-                          cachedCodepage="65001"
-                          cachedDataType="str"
-                          cachedLength="10"
-                          cachedName="HolidayDate"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]" />
-                        <inputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input].Columns[HolidayName]"
-                          cachedCodepage="65001"
-                          cachedDataType="str"
-                          cachedLength="200"
-                          cachedName="HolidayName"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]" />
-                      </inputColumns>
-                      <externalMetadataColumns />
-                    </input>
-                  </inputs>
-                  <outputs>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output]"
-                      exclusionGroup="1"
-                      name="Data Conversion Output"
-                      synchronousInputId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]"
-                          dataType="dbDate"
-                          errorOrTruncationOperation="Conversion"
-                          errorRowDisposition="FailComponent"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]"
-                          name="HolidayDateValue"
-                          truncationRowDisposition="FailComponent">
-                          <properties>
-                            <property
-                              containsID="true"
-                              dataType="System.Int32"
-                              description="Specifies the input column used as the source of data for the conversion."
-                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]}</property>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                              name="FastParse">false</property>
-                          </properties>
-                        </outputColumn>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]"
-                          dataType="wstr"
-                          errorOrTruncationOperation="Conversion"
-                          errorRowDisposition="FailComponent"
-                          length="100"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]"
-                          name="HolidayNameUnicode"
-                          truncationRowDisposition="FailComponent">
-                          <properties>
-                            <property
-                              containsID="true"
-                              dataType="System.Int32"
-                              description="Specifies the input column used as the source of data for the conversion."
-                              name="SourceInputColumnLineageID">#{Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]}</property>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                              name="FastParse">false</property>
-                          </properties>
-                        </outputColumn>
-                      </outputColumns>
-                      <externalMetadataColumns />
-                    </output>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output]"
-                      exclusionGroup="1"
-                      isErrorOut="true"
-                      name="Data Conversion Error Output"
-                      synchronousInputId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
-                          name="ErrorCode"
-                          specialFlags="1" />
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
-                          name="ErrorColumn"
-                          specialFlags="2" />
-                      </outputColumns>
-                      <externalMetadataColumns />
-                    </output>
-                  </outputs>
-                </component>
-                <component
-                  refId="Package\Sequence Container\Data Flow Task\Flat File Source"
-                  componentClassID="Microsoft.FlatFileSource"
-                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-                  description="Flat File Source"
-                  localeId="1058"
-                  name="Flat File Source"
-                  usesDispositions="true"
-                  version="1">
-                  <properties>
-                    <property
-                      dataType="System.Boolean"
-                      description="Specifies whether zero-length columns are treated as null."
-                      name="RetainNulls">true</property>
-                    <property
-                      dataType="System.String"
-                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
-                      name="FileNameColumnName"></property>
-                  </properties>
-                  <connections>
-                    <connection
-                      refId="Package\Sequence Container\Data Flow Task\Flat File Source.Connections[FlatFileConnection]"
-                      connectionManagerID="Package.ConnectionManagers[Holidays_CSV]"
-                      connectionManagerRefId="Package.ConnectionManagers[Holidays_CSV]"
-                      name="FlatFileConnection" />
-                  </connections>
-                  <outputs>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]"
-                      name="Flat File Source Output">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]"
-                          codePage="65001"
-                          dataType="str"
-                          errorOrTruncationOperation="Conversion"
-                          errorRowDisposition="FailComponent"
-                          externalMetadataColumnId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayDate]"
-                          length="10"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]"
-                          name="HolidayDate"
-                          truncationRowDisposition="FailComponent">
-                          <properties>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                              name="FastParse">false</property>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the data is in binary format."
-                              name="UseBinaryFormat">false</property>
-                          </properties>
-                        </outputColumn>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]"
-                          codePage="65001"
-                          dataType="str"
-                          errorOrTruncationOperation="Conversion"
-                          errorRowDisposition="FailComponent"
-                          externalMetadataColumnId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayName]"
-                          length="200"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]"
-                          name="HolidayName"
-                          truncationRowDisposition="FailComponent">
-                          <properties>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                              name="FastParse">false</property>
-                            <property
-                              dataType="System.Boolean"
-                              description="Indicates whether the data is in binary format."
-                              name="UseBinaryFormat">false</property>
-                          </properties>
-                        </outputColumn>
-                      </outputColumns>
-                      <externalMetadataColumns
-                        isUsed="True">
-                        <externalMetadataColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayDate]"
-                          codePage="65001"
-                          dataType="str"
-                          length="10"
-                          name="HolidayDate" />
-                        <externalMetadataColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayName]"
-                          codePage="65001"
-                          dataType="str"
-                          length="200"
-                          name="HolidayName" />
-                      </externalMetadataColumns>
-                    </output>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output]"
-                      isErrorOut="true"
-                      name="Flat File Source Error Output">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                          codePage="65001"
-                          dataType="text"
-                          description="Flat File Source Error Output Column"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                          name="Flat File Source Error Output Column" />
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                          name="ErrorCode"
-                          specialFlags="1" />
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                          name="ErrorColumn"
-                          specialFlags="2" />
-                      </outputColumns>
-                      <externalMetadataColumns />
-                    </output>
-                  </outputs>
-                </component>
-                <component
-                  refId="Package\Sequence Container\Data Flow Task\OLE DB Destination"
-                  componentClassID="Microsoft.OLEDBDestination"
-                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
-                  description="OLE DB Destination"
-                  name="OLE DB Destination"
-                  usesDispositions="true"
-                  version="4">
-                  <properties>
-                    <property
-                      dataType="System.Int32"
-                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                      name="CommandTimeout">0</property>
-                    <property
-                      dataType="System.String"
-                      description="Specifies the name of the database object used to open a rowset."
-                      name="OpenRowset">[stg].[Holidays]</property>
-                    <property
-                      dataType="System.String"
-                      description="Specifies the variable that contains the name of the database object used to open a rowset."
-                      name="OpenRowsetVariable"></property>
-                    <property
-                      dataType="System.String"
-                      description="The SQL command to be executed."
-                      name="SqlCommand"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
-                    <property
-                      dataType="System.Int32"
-                      description="Specifies the column code page to use when code page information is unavailable from the data source."
-                      name="DefaultCodePage">1251</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Forces the use of the DefaultCodePage property value when describing character data."
-                      name="AlwaysUseDefaultCodePage">false</property>
-                    <property
-                      dataType="System.Int32"
-                      description="Specifies the mode used to access the database."
-                      name="AccessMode"
-                      typeConverter="AccessMode">3</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
-                      name="FastLoadKeepIdentity">false</property>
-                    <property
-                      dataType="System.Boolean"
-                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
-                      name="FastLoadKeepNulls">false</property>
-                    <property
-                      dataType="System.String"
-                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
-                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 100000</property>
-                    <property
-                      dataType="System.Int32"
-                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                      name="FastLoadMaxInsertCommitSize">100000</property>
-                  </properties>
-                  <connections>
-                    <connection
-                      refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
-                      connectionManagerID="Package.ConnectionManagers[HR_DW]"
-                      connectionManagerRefId="Package.ConnectionManagers[HR_DW]"
-                      description="The OLE DB runtime connection used to access the database."
-                      name="OleDbConnection" />
-                  </connections>
-                  <inputs>
-                    <input
-                      refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                      errorOrTruncationOperation="Insert"
-                      errorRowDisposition="FailComponent"
-                      hasSideEffects="true"
-                      name="OLE DB Destination Input">
-                      <inputColumns>
-                        <inputColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HolidayDateValue]"
-                          cachedDataType="dbDate"
-                          cachedName="HolidayDateValue"
-                          externalMetadataColumnId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayDate]"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]" />
-                        <inputColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HolidayNameUnicode]"
-                          cachedDataType="wstr"
-                          cachedLength="100"
-                          cachedName="HolidayNameUnicode"
-                          externalMetadataColumnId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayName]"
-                          lineageId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]" />
-                      </inputColumns>
-                      <externalMetadataColumns
-                        isUsed="True">
-                        <externalMetadataColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayDate]"
-                          dataType="dbDate"
-                          name="HolidayDate" />
-                        <externalMetadataColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayName]"
-                          dataType="wstr"
-                          length="100"
-                          name="HolidayName" />
-                      </externalMetadataColumns>
-                    </input>
-                  </inputs>
-                  <outputs>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
-                      exclusionGroup="1"
-                      isErrorOut="true"
-                      name="OLE DB Destination Error Output"
-                      synchronousInputId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
-                      <outputColumns>
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                          name="ErrorCode"
-                          specialFlags="1" />
-                        <outputColumn
-                          refId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                          dataType="i4"
-                          lineageId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                          name="ErrorColumn"
-                          specialFlags="2" />
-                      </outputColumns>
-                      <externalMetadataColumns />
-                    </output>
-                  </outputs>
-                </component>
-                <component
-                  refId="Package\Sequence Container\Data Flow Task\Row Count"
-                  componentClassID="Microsoft.RowCount"
-                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
-                  description="Row Count"
-                  name="Row Count">
-                  <properties>
-                    <property
-                      dataType="System.String"
-                      description="Specifies the variable to hold the row count."
-                      name="VariableName">User::RowsRead</property>
-                  </properties>
-                  <inputs>
-                    <input
-                      refId="Package\Sequence Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
-                      hasSideEffects="true"
-                      name="Row Count Input 1">
-                      <externalMetadataColumns />
-                    </input>
-                  </inputs>
-                  <outputs>
-                    <output
-                      refId="Package\Sequence Container\Data Flow Task\Row Count.Outputs[Row Count Output 1]"
-                      name="Row Count Output 1"
-                      synchronousInputId="Package\Sequence Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]">
-                      <externalMetadataColumns />
-                    </output>
-                  </outputs>
-                </component>
-              </components>
-              <paths>
-                <path
-                  refId="Package\Sequence Container\Data Flow Task.Paths[Data Conversion Output]"
-                  endId="Package\Sequence Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
-                  name="Data Conversion Output"
-                  startId="Package\Sequence Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output]" />
-                <path
-                  refId="Package\Sequence Container\Data Flow Task.Paths[Flat File Source Output]"
-                  endId="Package\Sequence Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]"
-                  name="Flat File Source Output"
-                  startId="Package\Sequence Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]" />
-                <path
-                  refId="Package\Sequence Container\Data Flow Task.Paths[Row Count Output 1]"
-                  endId="Package\Sequence Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                  name="Row Count Output 1"
-                  startId="Package\Sequence Container\Data Flow Task\Row Count.Outputs[Row Count Output 1]" />
-              </paths>
-            </pipeline>
-          </DTS:ObjectData>
-        </DTS:Executable>
-        <DTS:Executable
           DTS:refId="Package\Sequence Container\Execute SQL Task 2"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
-          DTS:DTSID="{85E21B4F-4073-4AAA-99C5-69645AE5F616}"
+          DTS:DTSID="{E0B41117-2DF3-4FFA-818A-F21037B06860}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="Execute SQL Task 2"
@@ -696,7 +298,7 @@
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
-              SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+              SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
               SQLTask:SqlStatementSource="EXEC etl.usp_LoadDimDate @DateFrom = '2006-01-01', @DateTo = '2026-12-31';&#xA;TRUNCATE TABLE stg.Holidays;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
           </DTS:ObjectData>
         </DTS:Executable>
@@ -704,7 +306,7 @@
           DTS:refId="Package\Sequence Container\Execute SQL Task 3"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
-          DTS:DTSID="{A9ACAE13-F858-4798-94EB-AFC04DE17A42}"
+          DTS:DTSID="{6D6B620E-ED30-418E-BA6F-03F20384AAA5}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
           DTS:ObjectName="Execute SQL Task 3"
@@ -712,7 +314,28 @@
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
-              SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+              SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
+              SQLTask:SqlStatementSource="SELECT COUNT(*) AS Cnt FROM stg.Holidays;"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="Cnt"
+                SQLTask:DtsVariableName="User::RowsRead" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Execute SQL Task 4"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{98DF1F21-A711-4163-92A1-714A497F99F5}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Execute SQL Task 4"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
               SQLTask:SqlStatementSource="EXEC etl.usp_ApplyHolidays;"
               SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ResultBinding
@@ -721,66 +344,915 @@
             </SQLTask:SqlTaskData>
           </DTS:ObjectData>
         </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Sequence Container\Foreach Loop Container"
+          DTS:CreationName="STOCK:FOREACHLOOP"
+          DTS:Description="Foreach Loop Container"
+          DTS:DTSID="{D24AE51C-E8C7-46A8-BE46-A8B33270C204}"
+          DTS:ExecutableType="STOCK:FOREACHLOOP"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Foreach Loop Container">
+          <DTS:ForEachEnumerator
+            DTS:CreationName="Microsoft.ForEachFileEnumerator"
+            DTS:DTSID="{709F68AF-385C-4D0F-BCFF-3BABBC533410}"
+            DTS:ObjectName="{709F68AF-385C-4D0F-BCFF-3BABBC533410}">
+            <DTS:ObjectData>
+              <ForEachFileEnumeratorProperties>
+                <FEFEProperty
+                  Folder="C:\Users\user\nvbd\Kursova_NVBD_Variant_07\SSIS_Projects\HR_ETL\Data\Holidays_CSV" />
+                <FEFEProperty
+                  FileSpec="*.csv" />
+                <FEFEProperty
+                  FileNameRetrievalType="0" />
+                <FEFEProperty
+                  Recurse="0" />
+              </ForEachFileEnumeratorProperties>
+            </DTS:ObjectData>
+          </DTS:ForEachEnumerator>
+          <DTS:Variables />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="Data Flow Task"
+              DTS:DTSID="{29C68098-B83D-4532-B974-868F60C69C07}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Data Flow Task"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <pipeline
+                  defaultBufferMaxRows="20000"
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion"
+                      componentClassID="Microsoft.DataConvert"
+                      contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Data Conversion"
+                      name="Data Conversion"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]"
+                          name="Data Conversion Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input].Columns[HolidayDate]"
+                              cachedCodepage="65001"
+                              cachedDataType="str"
+                              cachedLength="10"
+                              cachedName="HolidayDate"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input].Columns[HolidayName]"
+                              cachedCodepage="65001"
+                              cachedDataType="str"
+                              cachedLength="200"
+                              cachedName="HolidayName"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]" />
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output]"
+                          exclusionGroup="1"
+                          name="Data Conversion Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]"
+                              dataType="dbDate"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="RedirectRow"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]"
+                              name="HolidayDateValue"
+                              truncationRowDisposition="RedirectRow">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="RedirectRow"
+                              length="100"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]"
+                              name="HolidayNameUnicode"
+                              truncationRowDisposition="RedirectRow">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.Int32"
+                                  description="Specifies the input column used as the source of data for the conversion."
+                                  name="SourceInputColumnLineageID">#{Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]}</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Data Conversion Error Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column"
+                      componentClassID="Microsoft.DerivedColumn"
+                      contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Derived Column"
+                      name="Derived Column"
+                      usesDispositions="true">
+                      <inputs>
+                        <input
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Inputs[Derived Column Input]"
+                          description="Input to the Derived Column Transformation"
+                          name="Derived Column Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Inputs[Derived Column Input].Columns[HolidayDate]"
+                              cachedCodepage="65001"
+                              cachedDataType="str"
+                              cachedLength="10"
+                              cachedName="HolidayDate"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]" />
+                          </inputColumns>
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output]"
+                          description="Default Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          name="Derived Column Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceKey]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceKey]"
+                              name="SourceKey"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)(#{Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]})</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)(HolidayDate)</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorMessage]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="400"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorMessage]"
+                              name="ErrorMessage"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,400)"Некоректна дата свята у CSV-файлі"</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,400)"Некоректна дата свята у CSV-файлі"</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[LogID]"
+                              dataType="i4"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[LogID]"
+                              name="LogID"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">@[User::LogID]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">@[User::LogID]</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[PackageName]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[PackageName]"
+                              name="PackageName"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)@[System::PackageName]</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)@[System::PackageName]</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceTable]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="100"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceTable]"
+                              name="SourceTable"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,100)"Holidays_CSV"</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,100)"Holidays_CSV"</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorType]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Computation"
+                              errorRowDisposition="FailComponent"
+                              length="30"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorType]"
+                              name="ErrorType"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Expression"
+                                  name="Expression">(DT_WSTR,30)"Помилка"</property>
+                                <property
+                                  containsID="true"
+                                  dataType="System.String"
+                                  description="Derived Column Friendly Expression"
+                                  expressionType="Notify"
+                                  name="FriendlyExpression">(DT_WSTR,30)"Помилка"</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Error Output]"
+                          description="Error Output of the Derived Column Transformation"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="Derived Column Error Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Inputs[Derived Column Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source"
+                      componentClassID="Microsoft.FlatFileSource"
+                      contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Flat File Source"
+                      localeId="1058"
+                      name="Flat File Source"
+                      usesDispositions="true"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether zero-length columns are treated as null."
+                          name="RetainNulls">true</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                          name="FileNameColumnName"></property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Connections[FlatFileConnection]"
+                          connectionManagerID="Package.ConnectionManagers[Holidays_CSV]"
+                          connectionManagerRefId="Package.ConnectionManagers[Holidays_CSV]"
+                          name="FlatFileConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]"
+                          name="Flat File Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]"
+                              codePage="65001"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayDate]"
+                              length="10"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayDate]"
+                              name="HolidayDate"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]"
+                              codePage="65001"
+                              dataType="str"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayName]"
+                              length="200"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].Columns[HolidayName]"
+                              name="HolidayName"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayDate]"
+                              codePage="65001"
+                              dataType="str"
+                              length="10"
+                              name="HolidayDate" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HolidayName]"
+                              codePage="65001"
+                              dataType="str"
+                              length="200"
+                              name="HolidayName" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output]"
+                          isErrorOut="true"
+                          name="Flat File Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              codePage="65001"
+                              dataType="text"
+                              description="Flat File Source Error Output Column"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              name="Flat File Source Error Output Column" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="OLE DB Destination"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[stg].[Holidays]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1251</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">3</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 100000</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">100000</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[HR_DW]"
+                          connectionManagerRefId="Package.ConnectionManagers[HR_DW]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HolidayDateValue]"
+                              cachedDataType="dbDate"
+                              cachedName="HolidayDateValue"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayDate]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayDateValue]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HolidayNameUnicode]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="HolidayNameUnicode"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayName]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output].Columns[HolidayNameUnicode]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayDate]"
+                              dataType="dbDate"
+                              name="HolidayDate" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[HolidayName]"
+                              dataType="wstr"
+                              length="100"
+                              name="HolidayName" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1"
+                      componentClassID="Microsoft.OLEDBDestination"
+                      contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                      description="OLE DB Destination"
+                      name="OLE DB Destination 1"
+                      usesDispositions="true"
+                      version="4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                          name="CommandTimeout">0</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of the database object used to open a rowset."
+                          name="OpenRowset">[etl].[ErrorRows]</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable that contains the name of the database object used to open a rowset."
+                          name="OpenRowsetVariable"></property>
+                        <property
+                          dataType="System.String"
+                          description="The SQL command to be executed."
+                          name="SqlCommand"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the column code page to use when code page information is unavailable from the data source."
+                          name="DefaultCodePage">1251</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Forces the use of the DefaultCodePage property value when describing character data."
+                          name="AlwaysUseDefaultCodePage">false</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the mode used to access the database."
+                          name="AccessMode"
+                          typeConverter="AccessMode">0</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepIdentity">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                          name="FastLoadKeepNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                          name="FastLoadOptions"></property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                          name="FastLoadMaxInsertCommitSize">2147483647</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Connections[OleDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[HR_DW]"
+                          connectionManagerRefId="Package.ConnectionManagers[HR_DW]"
+                          description="The OLE DB runtime connection used to access the database."
+                          name="OleDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+                          errorOrTruncationOperation="Insert"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="OLE DB Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[LogID]"
+                              cachedDataType="i4"
+                              cachedName="LogID"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[LogID]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[LogID]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[PackageName]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="PackageName"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[PackageName]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[SourceTable]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="SourceTable"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceTable]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[SourceKey]"
+                              cachedDataType="wstr"
+                              cachedLength="100"
+                              cachedName="SourceKey"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[SourceKey]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[SourceKey]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[ErrorType]"
+                              cachedDataType="wstr"
+                              cachedLength="30"
+                              cachedName="ErrorType"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorType]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorType]" />
+                            <inputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].Columns[ErrorMessage]"
+                              cachedDataType="wstr"
+                              cachedLength="400"
+                              cachedName="ErrorMessage"
+                              externalMetadataColumnId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output].Columns[ErrorMessage]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorRowID]"
+                              dataType="i8"
+                              name="ErrorRowID" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[LogID]"
+                              dataType="i4"
+                              name="LogID" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                              dataType="wstr"
+                              length="100"
+                              name="PackageName" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                              dataType="wstr"
+                              length="100"
+                              name="SourceTable" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[SourceKey]"
+                              dataType="wstr"
+                              length="100"
+                              name="SourceKey" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorType]"
+                              dataType="wstr"
+                              length="30"
+                              name="ErrorType" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorMessage]"
+                              dataType="wstr"
+                              length="400"
+                              name="ErrorMessage" />
+                            <externalMetadataColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input].ExternalColumns[ErrorTime]"
+                              dataType="dbTimeStamp2"
+                              name="ErrorTime" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Outputs[OLE DB Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="OLE DB Destination Error Output"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count"
+                      componentClassID="Microsoft.RowCount"
+                      contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Row Count"
+                      name="Row Count">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the variable to hold the row count."
+                          name="VariableName">User::FileRows</property>
+                      </properties>
+                      <inputs>
+                        <input
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
+                          hasSideEffects="true"
+                          name="Row Count Input 1">
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count.Outputs[Row Count Output 1]"
+                          name="Row Count Output 1"
+                          synchronousInputId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]">
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task.Paths[Data Conversion Error Output]"
+                      endId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Inputs[Derived Column Input]"
+                      name="Data Conversion Error Output"
+                      startId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Error Output]" />
+                    <path
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task.Paths[Data Conversion Output]"
+                      endId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count.Inputs[Row Count Input 1]"
+                      name="Data Conversion Output"
+                      startId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Outputs[Data Conversion Output]" />
+                    <path
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task.Paths[Derived Column Output]"
+                      endId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination 1.Inputs[OLE DB Destination Input]"
+                      name="Derived Column Output"
+                      startId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Derived Column.Outputs[Derived Column Output]" />
+                    <path
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task.Paths[Flat File Source Output]"
+                      endId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Data Conversion.Inputs[Data Conversion Input]"
+                      name="Flat File Source Output"
+                      startId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Flat File Source.Outputs[Flat File Source Output]" />
+                    <path
+                      refId="Package\Sequence Container\Foreach Loop Container\Data Flow Task.Paths[Row Count Output 1]"
+                      endId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      name="Row Count Output 1"
+                      startId="Package\Sequence Container\Foreach Loop Container\Data Flow Task\Row Count.Outputs[Row Count Output 1]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:ForEachVariableMappings>
+            <DTS:ForEachVariableMapping
+              DTS:CreationName=""
+              DTS:DTSID="{A46264C9-45C8-4E27-8D18-6777EA5A7F60}"
+              DTS:ObjectName="{A46264C9-45C8-4E27-8D18-6777EA5A7F60}"
+              DTS:ValueIndex="0"
+              DTS:VariableName="User::HolidayFile" />
+          </DTS:ForEachVariableMappings>
+        </DTS:Executable>
       </DTS:Executables>
       <DTS:PrecedenceConstraints>
         <DTS:PrecedenceConstraint
-          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{491CF5FE-0BB7-4274-A26F-E6F9FBC61F7B\}]"
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{3342FBDE-A1EE-4AEA-B4AC-46A06482D04C\}]"
           DTS:CreationName=""
-          DTS:DTSID="{491CF5FE-0BB7-4274-A26F-E6F9FBC61F7B}"
+          DTS:DTSID="{3342FBDE-A1EE-4AEA-B4AC-46A06482D04C}"
           DTS:From="Package\Sequence Container\Execute SQL Task 2"
           DTS:LogicalAnd="True"
-          DTS:ObjectName="{491CF5FE-0BB7-4274-A26F-E6F9FBC61F7B}"
-          DTS:To="Package\Sequence Container\Data Flow Task" />
+          DTS:ObjectName="{3342FBDE-A1EE-4AEA-B4AC-46A06482D04C}"
+          DTS:To="Package\Sequence Container\Foreach Loop Container" />
         <DTS:PrecedenceConstraint
-          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{67084C22-3EBE-41E2-91B4-FFEF3A434095\}]"
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{EA0A233D-B3CF-48FA-A38C-4B27B371E111\}]"
           DTS:CreationName=""
-          DTS:DTSID="{67084C22-3EBE-41E2-91B4-FFEF3A434095}"
-          DTS:From="Package\Sequence Container\Data Flow Task"
+          DTS:DTSID="{EA0A233D-B3CF-48FA-A38C-4B27B371E111}"
+          DTS:From="Package\Sequence Container\Execute SQL Task 3"
           DTS:LogicalAnd="True"
-          DTS:ObjectName="{67084C22-3EBE-41E2-91B4-FFEF3A434095}"
+          DTS:ObjectName="{EA0A233D-B3CF-48FA-A38C-4B27B371E111}"
+          DTS:To="Package\Sequence Container\Execute SQL Task 4" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Sequence Container.PrecedenceConstraints[{F0138606-840B-4F3D-93E8-31F051F326EA\}]"
+          DTS:CreationName=""
+          DTS:DTSID="{F0138606-840B-4F3D-93E8-31F051F326EA}"
+          DTS:From="Package\Sequence Container\Foreach Loop Container"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="{F0138606-840B-4F3D-93E8-31F051F326EA}"
           DTS:To="Package\Sequence Container\Execute SQL Task 3" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{0E350E58-DB85-44D4-A36F-91CB615A4232\}]"
+      DTS:refId="Package.PrecedenceConstraints[{2A299965-65F8-48EB-A2D9-84E518AABCC3\}]"
       DTS:CreationName=""
-      DTS:DTSID="{0E350E58-DB85-44D4-A36F-91CB615A4232}"
+      DTS:DTSID="{2A299965-65F8-48EB-A2D9-84E518AABCC3}"
+      DTS:From="Package\Execute SQL Task 5"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{2A299965-65F8-48EB-A2D9-84E518AABCC3}"
+      DTS:To="Package\Execute SQL Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{62BDC8C0-BF5C-41CF-B5FA-EB5C72DEE208\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{62BDC8C0-BF5C-41CF-B5FA-EB5C72DEE208}"
       DTS:From="Package\Sequence Container"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{0E350E58-DB85-44D4-A36F-91CB615A4232}"
-      DTS:To="Package\Execute SQL Task 4" />
+      DTS:ObjectName="{62BDC8C0-BF5C-41CF-B5FA-EB5C72DEE208}"
+      DTS:To="Package\Execute SQL Task 5" />
     <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{4C8EF744-6596-452C-AD4A-54CCCC395D99\}]"
+      DTS:refId="Package.PrecedenceConstraints[{B86B3DC8-1316-4954-A8AF-5BDE80DDABC9\}]"
       DTS:CreationName=""
-      DTS:DTSID="{4C8EF744-6596-452C-AD4A-54CCCC395D99}"
+      DTS:DTSID="{B86B3DC8-1316-4954-A8AF-5BDE80DDABC9}"
       DTS:From="Package\Execute SQL Task 1"
       DTS:LogicalAnd="True"
-      DTS:ObjectName="{4C8EF744-6596-452C-AD4A-54CCCC395D99}"
+      DTS:ObjectName="{B86B3DC8-1316-4954-A8AF-5BDE80DDABC9}"
       DTS:To="Package\Sequence Container" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[{5C02FDA1-203C-449B-8007-D060983C5E68\}]"
-      DTS:CreationName=""
-      DTS:DTSID="{5C02FDA1-203C-449B-8007-D060983C5E68}"
-      DTS:From="Package\Execute SQL Task 4"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="{5C02FDA1-203C-449B-8007-D060983C5E68}"
-      DTS:To="Package\Execute SQL Task" />
   </DTS:PrecedenceConstraints>
   <DTS:EventHandlers>
     <DTS:EventHandler
       DTS:refId="Package.EventHandlers[OnError]"
       DTS:CreationName="OnError"
-      DTS:DTSID="{4B3F6EB6-BAAD-456D-B78A-3C52D20CEB4A}"
-      DTS:EventID="0"
+      DTS:DTSID="{44B32AA9-03D5-4BA9-B6CE-CB903B6FA18B}"
+      DTS:EventID="-2018162192"
       DTS:EventName="OnError"
       DTS:LocaleID="-1">
       <DTS:Variables>
         <DTS:Variable
           DTS:CreationName=""
           DTS:Description="The propagate property of the event"
-          DTS:DTSID="{CEAA7F1D-0FAE-4407-82F0-95687B2D6CA9}"
+          DTS:DTSID="{D985440B-E2F7-4255-B663-608E08C2456A}"
           DTS:IncludeInDebugDump="6789"
           DTS:Namespace="System"
           DTS:ObjectName="Propagate">
@@ -790,17 +1262,17 @@
       </DTS:Variables>
       <DTS:Executables>
         <DTS:Executable
-          DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task 5"
+          DTS:refId="Package.EventHandlers[OnError]\Execute SQL Task 6"
           DTS:CreationName="Microsoft.ExecuteSQLTask"
           DTS:Description="Execute SQL Task"
-          DTS:DTSID="{BC4035AA-4429-4BE0-A9F0-0842ED8BD3EE}"
+          DTS:DTSID="{36F84325-87A6-4302-9F1C-EC041765FC28}"
           DTS:ExecutableType="Microsoft.ExecuteSQLTask"
           DTS:LocaleID="-1"
-          DTS:ObjectName="Execute SQL Task 5">
+          DTS:ObjectName="Execute SQL Task 6">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
-              SQLTask:Connection="{733B872D-036B-431C-9CB6-6778EC9C1D29}"
+              SQLTask:Connection="{02848987-93F4-4B9A-8D02-5829B59758D3}"
               SQLTask:SqlStatementSource="INSERT INTO etl.EventLog (PackageName, SourceName, EventType, ErrorCode, Message) VALUES (?, ?, N'OnError', ?, ?);&#xA;UPDATE etl.PackageLog SET Status = N'Помилка', EndTime = SYSDATETIME() WHERE LogID = ?;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
               <SQLTask:ParameterBinding
                 SQLTask:ParameterName="0"

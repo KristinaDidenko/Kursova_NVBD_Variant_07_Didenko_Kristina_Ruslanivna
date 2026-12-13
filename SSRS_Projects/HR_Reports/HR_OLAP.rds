@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="HR_OLAP">
   <ConnectionProperties>
-    <Extension>OLEDB-MD</Extension>
+    <Extension>OLEDB</Extension>
     <ConnectString>Data Source=.\LOCALHOST;Provider=MSOLAP;Initial Catalog=HR_OLAP</ConnectString>
     <IntegratedSecurity>true</IntegratedSecurity>
   </ConnectionProperties>

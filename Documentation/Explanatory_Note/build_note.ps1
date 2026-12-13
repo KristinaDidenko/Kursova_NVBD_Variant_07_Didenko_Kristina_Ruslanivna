@@ -13,61 +13,7 @@ $NoteDir = $PSScriptRoot
 $utf8 = New-Object Text.UTF8Encoding($false)
 
 # ---------------------------------------------------------------- ER-діаграма
-function New-ErDiagram([string]$path) {
-    $W = 1700; $H = 1180
-    $bmp = New-Object Drawing.Bitmap $W, $H
-    $g = [Drawing.Graphics]::FromImage($bmp)
-    $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'ClearTypeGridFit'
-    $g.Clear([Drawing.Color]::White)
-    $fh = New-Object Drawing.Font('Arial', 15, [Drawing.FontStyle]::Bold)
-    $fa = New-Object Drawing.Font('Arial', 12)
-    $fl = New-Object Drawing.Font('Arial', 12, [Drawing.FontStyle]::Italic)
-    $pen = New-Object Drawing.Pen([Drawing.Color]::FromArgb(70, 70, 70), 2)
-    $ent = [ordered]@{
-        Departments        = @(40,  40, @('PK DepartmentID','DepartmentCode (UK)','DepartmentName (UK)','FK ParentDepartmentID','FK ManagerEmployeeID','City','IsActive'))
-        Positions          = @(1140, 40, @('PK PositionID','PositionName (UK)','Category','MinSalary','MaxSalary'))
-        TerminationReasons = @(40, 400, @('PK TerminationReasonID','ReasonName','IsVoluntary'))
-        Employees          = @(600, 400, @('PK EmployeeID','PersonnelNumber (UK)','LastName, FirstName, MiddleName','Gender, BirthDate, Phone, Email, City','HireDate','TerminationDate','FK TerminationReasonID','FK DepartmentID','FK PositionID','Salary'))
-        PositionHistory    = @(40, 800, @('PK HistoryID','FK EmployeeID','FK DepartmentID','FK PositionID','Salary','StartDate, EndDate','ChangeReason'))
-        Vacations          = @(600, 800, @('PK VacationID','FK EmployeeID','FK VacationTypeID','StartDate, EndDate','DaysCount (обчислюваний)','Status, RequestDate'))
-        PayrollAccruals    = @(1140, 800, @('PK AccrualID','FK EmployeeID','FK DepartmentID, PositionID','PeriodStart (UK з EmployeeID)','WorkedDays','BaseAmount, BonusAmount','GrossAmount (обчислюваний)'))
-        VacationTypes      = @(1140, 400, @('PK VacationTypeID','TypeName (UK)','IsPaid','MaxDaysPerYear'))
-    }
-    $bw = 520; $rect = @{}
-    foreach ($k in $ent.Keys) {
-        $v = $ent[$k]; $h = 40 + 26 * $v[2].Count
-        $rect[$k] = New-Object Drawing.Rectangle($v[0], $v[1], $bw, $h)
-    }
-    function Mid($r) { New-Object Drawing.Point(($r.X + [int]($r.Width/2)), ($r.Y + [int]($r.Height/2))) }
-    $links = @(
-        @('Departments','Employees','1 : N'), @('Positions','Employees','1 : N'),
-        @('TerminationReasons','Employees','0..1 : N'), @('Employees','PositionHistory','1 : N'),
-        @('Employees','Vacations','1 : N'), @('Employees','PayrollAccruals','1 : N'),
-        @('VacationTypes','Vacations','1 : N'), @('Departments','PositionHistory','1 : N'))
-    foreach ($l in $links) {
-        $a = Mid $rect[$l[0]]; $b = Mid $rect[$l[1]]
-        $g.DrawLine($pen, $a, $b)
-    }
-    foreach ($k in $ent.Keys) {
-        $r = $rect[$k]
-        $g.FillRectangle([Drawing.Brushes]::White, $r)
-        $g.FillRectangle((New-Object Drawing.SolidBrush([Drawing.Color]::FromArgb(31, 78, 121))), $r.X, $r.Y, $r.Width, 36)
-        $g.DrawString($k, $fh, [Drawing.Brushes]::White, $r.X + 10, $r.Y + 6)
-        $g.DrawRectangle($pen, $r)
-        $y = $r.Y + 44
-        foreach ($a in $ent[$k][2]) { $g.DrawString($a, $fa, [Drawing.Brushes]::Black, $r.X + 10, $y); $y += 26 }
-    }
-    foreach ($l in @()) {
-        $a = Mid $rect[$l[0]]; $b = Mid $rect[$l[1]]
-        $mx = [int](($a.X + $b.X) / 2); $my = [int](($a.Y + $b.Y) / 2)
-        $sz = $g.MeasureString($l[2], $fl)
-        $g.FillRectangle([Drawing.Brushes]::White, $mx - 4, $my - 2, $sz.Width, $sz.Height)
-        $g.DrawString($l[2], $fl, [Drawing.Brushes]::DarkRed, $mx, $my)
-    }
-    $g.Dispose(); $bmp.Save($path, [Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
-}
-$erPath = Join-Path $NoteDir 'er_diagram.png'
-New-ErDiagram $erPath
+# er_diagram.png (нотація Crow's Foot) рендериться з er_diagram.svg, який лежить поруч
 
 # ---------------------------------------------------------------- допоміжне
 function Esc([string]$s) { [Security.SecurityElement]::Escape($s) }
@@ -177,6 +123,7 @@ function Add-Image([string]$alt, [string]$rel) {
     [void]$media.Add(@{ Name = $name; Path = $p; Id = "rIdImg$($script:imgId)" })
     $im = [Drawing.Image]::FromFile($p); $pw = $im.Width; $ph = $im.Height; $im.Dispose()
     $maxW = 15.0; $maxH = 7.0
+    if ($rel -like '*er_diagram*') { $maxW = 16.0; $maxH = 11.0 }
     $wc = $maxW; $hc = $wc * $ph / $pw
     if ($hc -gt $maxH) { $hc = $maxH; $wc = $hc * $pw / $ph }
     $cx = [int64]($wc * 360000); $cy = [int64]($hc * 360000)
@@ -202,7 +149,7 @@ $titleXml = {
     $x += C 'з дисципліни: «Надвеликі бази даних»' 28 $false 240
     $x += C 'на тему: «Розробка інтелектуальної системи аналізу даних для предметної області "Облік кадрів"»' 28 $false 240
     $x += C 'Варіант № 7' 28 $false 1200
-    $x += Para (Run 'Виконала: студентка групи ____________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
+    $x += Para (Run 'Виконала: студентка Діденко Крістіна Русланівна, група ____________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run '__________________________________' $false $false 28) '<w:spacing w:before="0" w:after="240" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run 'Перевірив: доцент кафедри прикладної математики' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run 'Любінський Б. Б.' $false $false 28) '<w:spacing w:before="0" w:after="2000" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'

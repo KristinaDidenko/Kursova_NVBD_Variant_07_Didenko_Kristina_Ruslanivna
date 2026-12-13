@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    Варіант 7 «Облік кадрів»
    05_CREATE_PROCEDURES.sql — функції та збережені процедури
      • функції: стаж, використані дні відпустки, чисельність на дату, посада на дату
@@ -251,7 +251,7 @@ BEGIN
       AND v.StartDate BETWEEN @DateFrom AND @DateTo
       AND (@DepartmentID IS NULL OR pos.DepartmentID = @DepartmentID)
     GROUP BY ROLLUP (d.DepartmentName, t.TypeName)
-    ORDER BY GROUPING(d.DepartmentName), d.DepartmentName, GROUPING(t.TypeName), t.TypeName;
+    ORDER BY GROUPING(d.DepartmentName), d.DepartmentName, GROUPING(t.TypeName), t.TypeName OPTION (FORCE ORDER, LOOP JOIN, RECOMPILE);
 END;
 GO
 
@@ -355,5 +355,18 @@ BEGIN
                  FROM Moves mv WHERE mv.Y = y.Y AND mv.DepartmentID = d.DepartmentID) m
     ORDER BY y.Y, d.DepartmentName
     OPTION (MAXRECURSION 200);
+END;
+GO
+
+CREATE OR ALTER FUNCTION dbo.fn_DepartmentPayroll (@DepartmentID INT, @PeriodStart DATE)
+RETURNS DECIMAL(18,2)
+AS
+BEGIN
+    RETURN ISNULL((
+        SELECT SUM(GrossAmount)
+        FROM dbo.PayrollAccruals
+        WHERE DepartmentID = @DepartmentID
+          AND PeriodStart = DATEFROMPARTS(YEAR(@PeriodStart), MONTH(@PeriodStart), 1)
+    ), 0);
 END;
 GO

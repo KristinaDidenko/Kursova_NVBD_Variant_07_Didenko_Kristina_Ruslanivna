@@ -361,6 +361,19 @@
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
+            <xs:element name="vCurrentEmployees" msprop:DbTableName="vCurrentEmployees" msprop:FriendlyName="vCurrentEmployees" msprop:TableType="View" msprop:QueryDefinition="SELECT EmployeeKey, EmployeeID, FullName, Gender, AgeGroup, City, HireDate FROM dbo.DimEmployee WHERE IsCurrent = 1" msprop:IsLogical="True">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="EmployeeKey" msprop:DbColumnName="EmployeeKey" msprop:FriendlyName="EmployeeKey" type="xs:int" minOccurs="0" />
+                  <xs:element name="EmployeeID" msprop:DbColumnName="EmployeeID" msprop:FriendlyName="EmployeeID" type="xs:int" minOccurs="0" />
+                  <xs:element name="FullName" msprop:DbColumnName="FullName" msprop:FriendlyName="FullName" type="xs:string" minOccurs="0" />
+                  <xs:element name="Gender" msprop:DbColumnName="Gender" msprop:FriendlyName="Gender" type="xs:string" minOccurs="0" />
+                  <xs:element name="AgeGroup" msprop:DbColumnName="AgeGroup" msprop:FriendlyName="AgeGroup" type="xs:string" minOccurs="0" />
+                  <xs:element name="City" msprop:DbColumnName="City" msprop:FriendlyName="City" type="xs:string" minOccurs="0" />
+                  <xs:element name="HireDate" msprop:DbColumnName="HireDate" msprop:FriendlyName="HireDate" type="xs:dateTime" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
           </xs:choice>
         </xs:complexType>
         <xs:unique name="Constraint1" msdata:PrimaryKey="true">

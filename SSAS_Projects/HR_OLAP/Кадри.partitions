@@ -1,48 +1,65 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
-  <ID>HR</ID>
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="d2516676-8201-452f-93cb-2ee8adc3769e" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Кадри</ID>
   <MeasureGroups>
     <MeasureGroup>
       <ID>Payroll</ID>
       <Partitions>
-        <Partition>
+        <Partition dwd:design-time-name="3cc06db8-35c6-4c29-9d0a-3d016725ee11">
           <ID>Payroll_2006_2012</ID>
           <Name>Нарахування 2006–2012</Name>
-          <Source xsi:type="QueryBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="QueryBinding" dwd:design-time-name="4a3c70e8-033c-4c1c-9d44-7f9a7885a96c">
             <DataSourceID>HR_DW</DataSourceID>
             <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20060101 AND 20121231</QueryDefinition>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
-          <AggregationDesignID>AggPayroll</AggregationDesignID>
+          <EstimatedRows>1505375</EstimatedRows>
+          <AggregationDesignID>AggregationDesignPayroll Wizard 43pct</AggregationDesignID>
         </Partition>
-        <Partition>
+        <Partition dwd:design-time-name="be80bb89-9501-4430-bbe9-a620566e2589">
           <ID>Payroll_2013_2018</ID>
           <Name>Нарахування 2013–2018</Name>
-          <Source xsi:type="QueryBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="QueryBinding" dwd:design-time-name="73c1405f-64fd-4224-acfb-1353c6642547">
             <DataSourceID>HR_DW</DataSourceID>
             <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20130101 AND 20181231</QueryDefinition>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
-          <AggregationDesignID>AggPayroll</AggregationDesignID>
+          <AggregationDesignID>AggregationDesignPayroll Wizard 43pct</AggregationDesignID>
         </Partition>
-        <Partition>
+        <Partition dwd:design-time-name="23d8583c-4a37-4b54-9e97-937703e829f4">
           <ID>Payroll_2019_2026</ID>
           <Name>Нарахування 2019–2026</Name>
-          <Source xsi:type="QueryBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="QueryBinding" dwd:design-time-name="9ec0b555-b86e-4b32-bb19-432d6325d9f4">
             <DataSourceID>HR_DW</DataSourceID>
             <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20190101 AND 20261231</QueryDefinition>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
-          <AggregationDesignID>AggPayroll</AggregationDesignID>
+          <AggregationDesignID>AggregationDesignPayroll Wizard 43pct</AggregationDesignID>
         </Partition>
       </Partitions>
       <AggregationDesigns>
         <AggregationDesign>
           <ID>AggPayroll</ID>
           <Name>Агрегації ФОП</Name>
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
           <EstimatedRows>5900000</EstimatedRows>
           <Dimensions>
             <Dimension>
@@ -275,19 +292,441 @@
             </Aggregation>
           </Aggregations>
         </AggregationDesign>
+        <AggregationDesign>
+          <ID>AggregationDesignPayroll Wizard 43pct</ID>
+          <Name>Payroll Wizard 43pct</Name>
+          <CreatedTimestamp>2026-12-13T01:19:51.033333Z</CreatedTimestamp>
+          <LastSchemaUpdate>2026-12-13T01:19:51.033333Z</LastSchemaUpdate>
+          <EstimatedRows>1505375</EstimatedRows>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>DimDate</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                  <EstimatedCount>7670</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                  <EstimatedCount>21</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                  <EstimatedCount>84</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                  <EstimatedCount>252</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>MonthOfYear</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayOfWeek</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayType</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>WeekOfYear</AttributeID>
+                  <EstimatedCount>53</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimEmployee</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Employee</AttributeID>
+                  <EstimatedCount>101000</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Gender</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>AgeGroup</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>City</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Status</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimDepartment</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Department</AttributeID>
+                  <EstimatedCount>32</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Directorate</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DepartmentCity</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimPosition</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Position</AttributeID>
+                  <EstimatedCount>80</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Category</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>SalaryBand</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Aggregation 0</ID>
+              <Name>Aggregation 0</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 1</ID>
+              <Name>Aggregation 1</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 2</ID>
+              <Name>Aggregation 2</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 3</ID>
+              <Name>Aggregation 3</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 4</ID>
+              <Name>Aggregation 4</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 5</ID>
+              <Name>Aggregation 5</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 6</ID>
+              <Name>Aggregation 6</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 7</ID>
+              <Name>Aggregation 7</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 8</ID>
+              <Name>Aggregation 8</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Month</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 9</ID>
+              <Name>Aggregation 9</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation a</ID>
+              <Name>Aggregation a</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
       </AggregationDesigns>
     </MeasureGroup>
     <MeasureGroup>
       <ID>PayrollEmployees</ID>
       <Partitions>
-        <Partition>
+        <Partition dwd:design-time-name="d21630de-57d0-4e62-b162-c8a60e67a4e4">
           <ID>PayrollEmployees</ID>
           <Name>Працівники з нарахуваннями</Name>
-          <Source xsi:type="DsvTableBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="3d189e67-559e-4d8f-96df-4f7f7916db2c">
             <DataSourceViewID>HR_DW</DataSourceViewID>
             <TableID>dbo_FactPayroll</TableID>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
         </Partition>
       </Partitions>
@@ -295,29 +734,589 @@
     <MeasureGroup>
       <ID>Vacation</ID>
       <Partitions>
-        <Partition>
+        <Partition dwd:design-time-name="c805d502-4af2-471b-9736-1b38f344d078">
           <ID>Vacation</ID>
           <Name>Відпустки</Name>
-          <Source xsi:type="DsvTableBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="23efb484-329e-4448-b2b0-b5cd78a8b871">
             <DataSourceViewID>HR_DW</DataSourceViewID>
             <TableID>dbo_FactVacation</TableID>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
+          <EstimatedRows>937364</EstimatedRows>
+          <AggregationDesignID>Vacation Wizard 36pct</AggregationDesignID>
         </Partition>
       </Partitions>
+      <AggregationDesigns>
+        <AggregationDesign>
+          <ID>Vacation Wizard 36pct</ID>
+          <Name>Vacation Wizard 36pct</Name>
+          <CreatedTimestamp>2026-12-13T01:22:14.053333Z</CreatedTimestamp>
+          <LastSchemaUpdate>2026-12-13T01:22:14.053333Z</LastSchemaUpdate>
+          <EstimatedRows>937364</EstimatedRows>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>DimDate</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                  <EstimatedCount>7670</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                  <EstimatedCount>21</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                  <EstimatedCount>84</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                  <EstimatedCount>252</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>MonthOfYear</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayOfWeek</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DayType</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>WeekOfYear</AttributeID>
+                  <EstimatedCount>53</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimEmployee</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Employee</AttributeID>
+                  <EstimatedCount>101000</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Gender</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>AgeGroup</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>City</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Status</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Version</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimDepartment</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Department</AttributeID>
+                  <EstimatedCount>32</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Directorate</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>DepartmentCity</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimPosition</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>Position</AttributeID>
+                  <EstimatedCount>80</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Category</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>SalaryBand</AttributeID>
+                  <EstimatedCount>20</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimVacationType</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>VacationType</AttributeID>
+                  <EstimatedCount>8</EstimatedCount>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Paid</AttributeID>
+                  <EstimatedCount>8</EstimatedCount>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Aggregation 0</ID>
+              <Name>Aggregation 0</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Position</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 1</ID>
+              <Name>Aggregation 1</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Month</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 2</ID>
+              <Name>Aggregation 2</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>VacationType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 3</ID>
+              <Name>Aggregation 3</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>VacationType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 4</ID>
+              <Name>Aggregation 4</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>VacationType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 5</ID>
+              <Name>Aggregation 5</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>VacationType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 6</ID>
+              <Name>Aggregation 6</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>VacationType</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 7</ID>
+              <Name>Aggregation 7</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 8</ID>
+              <Name>Aggregation 8</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation 9</ID>
+              <Name>Aggregation 9</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation a</ID>
+              <Name>Aggregation a</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation b</ID>
+              <Name>Aggregation b</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation c</ID>
+              <Name>Aggregation c</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>City</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Aggregation d</ID>
+              <Name>Aggregation d</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimVacationType</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
+      </AggregationDesigns>
     </MeasureGroup>
     <MeasureGroup>
       <ID>Movement</ID>
       <Partitions>
-        <Partition>
+        <Partition dwd:design-time-name="17570659-e5ee-421f-b2b3-12148d6fd3ab">
           <ID>Movement</ID>
           <Name>Рух персоналу</Name>
-          <Source xsi:type="DsvTableBinding">
+          <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+          <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+          <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+          <State>Unprocessed</State>
+          <Source xsi:type="DsvTableBinding" dwd:design-time-name="71b6b0c5-3829-4664-a985-462c9f56712f">
             <DataSourceViewID>HR_DW</DataSourceViewID>
             <TableID>dbo_FactEmployeeMovement</TableID>
           </Source>
           <StorageMode>Molap</StorageMode>
+          <CurrentStorageMode>Molap</CurrentStorageMode>
           <ProcessingMode>Regular</ProcessingMode>
         </Partition>
       </Partitions>

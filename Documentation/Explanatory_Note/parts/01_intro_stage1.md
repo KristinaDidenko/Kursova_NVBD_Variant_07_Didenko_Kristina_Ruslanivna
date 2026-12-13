@@ -53,7 +53,7 @@
 
 ## 1.3 Логічна модель
 
-Логічну модель побудовано в нотації Crow's Foot. Вона містить вісім таблиць: Departments (відділи), Employees (працівники), Positions (посади), PositionHistory (історія посад), Vacations (відпустки), VacationTypes (типи відпусток), TerminationReasons (причини звільнення) та PayrollAccruals (нарахування). Діаграму наведено на рисунку 1.
+Логічну модель побудовано в нотації Crow's Foot. Вона містить вісім таблиць: Departments (відділи), Employees (працівники), Positions (посади), PositionHistory (історія посад), Vacations (відпустки), VacationTypes (типи відпусток), TerminationReasons (причини звільнення) та PayrollAccruals (нарахування). Діаграму наведено на рисунку 1: показано всі 13 зовнішніх ключів, зокрема самозв'язок відділів (ParentDepartmentID), керівника відділу (ManagerEmployeeID) та посилання історії посад і нарахувань на відділи й посади. Подвійна риска означає «рівно один», коло з рискою — «нуль або один», «вороняча лапка» з колом — «нуль або багато».
 
 ![ER-діаграма предметної області «Облік кадрів» (Crow's Foot notation)](Documentation/Explanatory_Note/er_diagram.png)
 
@@ -102,6 +102,8 @@
 ![Результат процедури usp_Report_EmployeeCertificate](Documentation/screenshots/02_kariera_pratsivnyka.jpg)
 
 ![Результат процедури usp_Report_VacationUsage (ROLLUP)](Documentation/screenshots/04_vidpustky_z_pidsumkamy.jpg)
+
+Функція `fn_DepartmentPayroll` повертає фонд оплати праці відділу за вказаний місяць (сума нарахувань з таблиці PayrollAccruals) і використовується для оперативних перевірок без звернення до сховища.
 
 ## 1.7 Тестування бази даних
 

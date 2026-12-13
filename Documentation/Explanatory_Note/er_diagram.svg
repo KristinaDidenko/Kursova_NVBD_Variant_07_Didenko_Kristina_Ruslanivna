@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1290" viewBox="0 0 2000 1290" font-family="Arial">
+<rect width="2000" height="1290" fill="#fff"/>
+<polyline points="1060,70 1060,35 1220,35 1220,110 1160,110" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1049" y1="59" x2="1071" y2="59" stroke="#333" stroke-width="2"/>
+<circle cx="1060" cy="43" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="1180" y1="110" x2="1160" y2="98" stroke="#333" stroke-width="2"/>
+<line x1="1180" y1="110" x2="1160" y2="110" stroke="#333" stroke-width="2"/>
+<line x1="1180" y1="110" x2="1160" y2="122" stroke="#333" stroke-width="2"/>
+<circle cx="1188" cy="110" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1232" y="62" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">ParentDepartmentID (підпорядкування)</text>
+<polyline points="890,314 890,390" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="901" y1="324" x2="879" y2="324" stroke="#333" stroke-width="2"/>
+<line x1="901" y1="333" x2="879" y2="333" stroke="#333" stroke-width="2"/>
+<line x1="890" y1="370" x2="878" y2="390" stroke="#333" stroke-width="2"/>
+<line x1="890" y1="370" x2="890" y2="390" stroke="#333" stroke-width="2"/>
+<line x1="890" y1="370" x2="902" y2="390" stroke="#333" stroke-width="2"/>
+<circle cx="890" cy="362" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="880" y="354" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="end">DepartmentID</text>
+<polyline points="1070,314 1070,390" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1070" y1="334" x2="1082" y2="314" stroke="#333" stroke-width="2"/>
+<line x1="1070" y1="334" x2="1070" y2="314" stroke="#333" stroke-width="2"/>
+<line x1="1070" y1="334" x2="1058" y2="314" stroke="#333" stroke-width="2"/>
+<circle cx="1070" cy="342" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="1059" y1="379" x2="1081" y2="379" stroke="#333" stroke-width="2"/>
+<circle cx="1070" cy="363" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1080" y="354" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">ManagerEmployeeID (керівник)</text>
+<polyline points="800,130 230,130 230,490" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="790" y1="141" x2="790" y2="119" stroke="#333" stroke-width="2"/>
+<line x1="781" y1="141" x2="781" y2="119" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="470" x2="218" y2="490" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="470" x2="230" y2="490" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="470" x2="242" y2="490" stroke="#333" stroke-width="2"/>
+<circle cx="230" cy="462" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="242" y="200" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">DepartmentID</text>
+<polyline points="1160,200 1810,200 1810,470" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1170" y1="189" x2="1170" y2="211" stroke="#333" stroke-width="2"/>
+<line x1="1179" y1="189" x2="1179" y2="211" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="450" x2="1798" y2="470" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="450" x2="1810" y2="470" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="450" x2="1822" y2="470" stroke="#333" stroke-width="2"/>
+<circle cx="1810" cy="442" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1590" y="190" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">DepartmentID</text>
+<polyline points="940,1080 940,684" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="929" y1="1070" x2="951" y2="1070" stroke="#333" stroke-width="2"/>
+<line x1="929" y1="1061" x2="951" y2="1061" stroke="#333" stroke-width="2"/>
+<line x1="940" y1="704" x2="952" y2="684" stroke="#333" stroke-width="2"/>
+<line x1="940" y1="704" x2="940" y2="684" stroke="#333" stroke-width="2"/>
+<line x1="940" y1="704" x2="928" y2="684" stroke="#333" stroke-width="2"/>
+<circle cx="940" cy="712" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="950" y="882" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">PositionID</text>
+<polyline points="800,1150 230,1150 230,709" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="790" y1="1161" x2="790" y2="1139" stroke="#333" stroke-width="2"/>
+<line x1="781" y1="1161" x2="781" y2="1139" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="729" x2="242" y2="709" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="729" x2="230" y2="709" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="729" x2="218" y2="709" stroke="#333" stroke-width="2"/>
+<circle cx="230" cy="737" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="242" y="1100" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">PositionID</text>
+<polyline points="1160,1210 1810,1210 1810,714" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1170" y1="1199" x2="1170" y2="1221" stroke="#333" stroke-width="2"/>
+<line x1="1179" y1="1199" x2="1179" y2="1221" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="734" x2="1822" y2="714" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="734" x2="1810" y2="714" stroke="#333" stroke-width="2"/>
+<line x1="1810" y1="734" x2="1798" y2="714" stroke="#333" stroke-width="2"/>
+<circle cx="1810" cy="742" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1590" y="1200" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">PositionID</text>
+<polyline points="710,300 755,300 755,450 800,450" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="721" y1="289" x2="721" y2="311" stroke="#333" stroke-width="2"/>
+<circle cx="737" cy="300" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<line x1="780" y1="450" x2="800" y2="462" stroke="#333" stroke-width="2"/>
+<line x1="780" y1="450" x2="800" y2="450" stroke="#333" stroke-width="2"/>
+<line x1="780" y1="450" x2="800" y2="438" stroke="#333" stroke-width="2"/>
+<circle cx="772" cy="450" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="747" y="385" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="end">TerminationReasonID</text>
+<polyline points="800,620 360,620" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="790" y1="631" x2="790" y2="609" stroke="#333" stroke-width="2"/>
+<line x1="781" y1="631" x2="781" y2="609" stroke="#333" stroke-width="2"/>
+<line x1="380" y1="620" x2="360" y2="608" stroke="#333" stroke-width="2"/>
+<line x1="380" y1="620" x2="360" y2="620" stroke="#333" stroke-width="2"/>
+<line x1="380" y1="620" x2="360" y2="632" stroke="#333" stroke-width="2"/>
+<circle cx="388" cy="620" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="580" y="610" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="middle">EmployeeID</text>
+<polyline points="1160,540 1650,540" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1170" y1="529" x2="1170" y2="551" stroke="#333" stroke-width="2"/>
+<line x1="1179" y1="529" x2="1179" y2="551" stroke="#333" stroke-width="2"/>
+<line x1="1630" y1="540" x2="1650" y2="552" stroke="#333" stroke-width="2"/>
+<line x1="1630" y1="540" x2="1650" y2="540" stroke="#333" stroke-width="2"/>
+<line x1="1630" y1="540" x2="1650" y2="528" stroke="#333" stroke-width="2"/>
+<circle cx="1622" cy="540" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1405" y="530" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="middle">EmployeeID</text>
+<polyline points="1160,710 1240,710" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1170" y1="699" x2="1170" y2="721" stroke="#333" stroke-width="2"/>
+<line x1="1179" y1="699" x2="1179" y2="721" stroke="#333" stroke-width="2"/>
+<line x1="1220" y1="710" x2="1240" y2="722" stroke="#333" stroke-width="2"/>
+<line x1="1220" y1="710" x2="1240" y2="710" stroke="#333" stroke-width="2"/>
+<line x1="1220" y1="710" x2="1240" y2="698" stroke="#333" stroke-width="2"/>
+<circle cx="1212" cy="710" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1198" y="736" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="middle">EmployeeID</text>
+<polyline points="1395,950 1395,844" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="1384" y1="940" x2="1406" y2="940" stroke="#333" stroke-width="2"/>
+<line x1="1384" y1="931" x2="1406" y2="931" stroke="#333" stroke-width="2"/>
+<line x1="1395" y1="864" x2="1407" y2="844" stroke="#333" stroke-width="2"/>
+<line x1="1395" y1="864" x2="1395" y2="844" stroke="#333" stroke-width="2"/>
+<line x1="1395" y1="864" x2="1383" y2="844" stroke="#333" stroke-width="2"/>
+<circle cx="1395" cy="872" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="1407" y="902" font-size="15" font-style="italic" fill="#8b1a1a" text-anchor="start">VacationTypeID</text>
+<rect x="800" y="70" width="360" height="244" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="800" y="70" width="360" height="36" fill="#1f4e79"/>
+<text x="980.0" y="95" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">Departments</text>
+<text x="810" y="127" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="862" y="127" font-size="16" fill="#111" text-decoration="underline">DepartmentID</text>
+<text x="810" y="152" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="862" y="152" font-size="16" fill="#111">DepartmentCode</text>
+<text x="810" y="177" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="862" y="177" font-size="16" fill="#111">DepartmentName</text>
+<text x="810" y="202" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="862" y="202" font-size="16" fill="#111">ParentDepartmentID</text>
+<text x="810" y="227" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="862" y="227" font-size="16" fill="#111">ManagerEmployeeID</text>
+<text x="810" y="252" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="252" font-size="16" fill="#111">City</text>
+<text x="810" y="277" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="277" font-size="16" fill="#111">CreatedDate</text>
+<text x="810" y="302" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="302" font-size="16" fill="#111">IsActive</text>
+<rect x="800" y="390" width="360" height="294" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="800" y="390" width="360" height="36" fill="#1f4e79"/>
+<text x="980.0" y="415" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">Employees</text>
+<text x="810" y="447" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="862" y="447" font-size="16" fill="#111" text-decoration="underline">EmployeeID</text>
+<text x="810" y="472" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="862" y="472" font-size="16" fill="#111">PersonnelNumber</text>
+<text x="810" y="497" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="497" font-size="16" fill="#111">LastName, FirstName, MiddleName</text>
+<text x="810" y="522" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="522" font-size="16" fill="#111">Gender, BirthDate</text>
+<text x="810" y="547" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="547" font-size="16" fill="#111">Phone, Email, City</text>
+<text x="810" y="572" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="572" font-size="16" fill="#111">HireDate, TerminationDate</text>
+<text x="810" y="597" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="862" y="597" font-size="16" fill="#111">TerminationReasonID</text>
+<text x="810" y="622" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="862" y="622" font-size="16" fill="#111">DepartmentID</text>
+<text x="810" y="647" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="862" y="647" font-size="16" fill="#111">PositionID</text>
+<text x="810" y="672" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="672" font-size="16" fill="#111">Salary</text>
+<rect x="800" y="1080" width="360" height="144" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="800" y="1080" width="360" height="36" fill="#1f4e79"/>
+<text x="980.0" y="1105" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">Positions</text>
+<text x="810" y="1137" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="862" y="1137" font-size="16" fill="#111" text-decoration="underline">PositionID</text>
+<text x="810" y="1162" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="862" y="1162" font-size="16" fill="#111">PositionName</text>
+<text x="810" y="1187" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="1187" font-size="16" fill="#111">Category</text>
+<text x="810" y="1212" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="862" y="1212" font-size="16" fill="#111">MinSalary, MaxSalary</text>
+<rect x="400" y="230" width="310" height="119" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="400" y="230" width="310" height="36" fill="#1f4e79"/>
+<text x="555.0" y="255" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">TerminationReasons</text>
+<text x="410" y="287" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="462" y="287" font-size="16" fill="#111" text-decoration="underline">TerminationReasonID</text>
+<text x="410" y="312" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="462" y="312" font-size="16" fill="#111">ReasonName</text>
+<text x="410" y="337" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="462" y="337" font-size="16" fill="#111">IsVoluntary</text>
+<rect x="60" y="490" width="300" height="219" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="60" y="490" width="300" height="36" fill="#1f4e79"/>
+<text x="210.0" y="515" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">PositionHistory</text>
+<text x="70" y="547" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="122" y="547" font-size="16" fill="#111" text-decoration="underline">HistoryID</text>
+<text x="70" y="572" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="122" y="572" font-size="16" fill="#111">EmployeeID</text>
+<text x="70" y="597" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="122" y="597" font-size="16" fill="#111">DepartmentID</text>
+<text x="70" y="622" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="122" y="622" font-size="16" fill="#111">PositionID</text>
+<text x="70" y="647" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="122" y="647" font-size="16" fill="#111">Salary</text>
+<text x="70" y="672" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="122" y="672" font-size="16" fill="#111">StartDate, EndDate</text>
+<text x="70" y="697" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="122" y="697" font-size="16" fill="#111">ChangeReason</text>
+<rect x="1650" y="470" width="320" height="244" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="1650" y="470" width="320" height="36" fill="#1f4e79"/>
+<text x="1810.0" y="495" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">PayrollAccruals</text>
+<text x="1660" y="527" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="1712" y="527" font-size="16" fill="#111" text-decoration="underline">AccrualID</text>
+<text x="1660" y="552" font-size="14" font-weight="bold" fill="#1f4e79">FK,UK</text>
+<text x="1712" y="552" font-size="16" fill="#111">EmployeeID</text>
+<text x="1660" y="577" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="1712" y="577" font-size="16" fill="#111">PeriodStart</text>
+<text x="1660" y="602" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="1712" y="602" font-size="16" fill="#111">DepartmentID</text>
+<text x="1660" y="627" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="1712" y="627" font-size="16" fill="#111">PositionID</text>
+<text x="1660" y="652" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1712" y="652" font-size="16" fill="#111">WorkedDays</text>
+<text x="1660" y="677" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1712" y="677" font-size="16" fill="#111">BaseAmount, BonusAmount</text>
+<text x="1660" y="702" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1712" y="702" font-size="16" fill="#111">GrossAmount (обчисл.)</text>
+<rect x="1240" y="650" width="310" height="194" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="1240" y="650" width="310" height="36" fill="#1f4e79"/>
+<text x="1395.0" y="675" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">Vacations</text>
+<text x="1250" y="707" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="1302" y="707" font-size="16" fill="#111" text-decoration="underline">VacationID</text>
+<text x="1250" y="732" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="1302" y="732" font-size="16" fill="#111">EmployeeID</text>
+<text x="1250" y="757" font-size="14" font-weight="bold" fill="#1f4e79">FK</text>
+<text x="1302" y="757" font-size="16" fill="#111">VacationTypeID</text>
+<text x="1250" y="782" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1302" y="782" font-size="16" fill="#111">StartDate, EndDate</text>
+<text x="1250" y="807" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1302" y="807" font-size="16" fill="#111">DaysCount (обчисл.)</text>
+<text x="1250" y="832" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1302" y="832" font-size="16" fill="#111">Status, RequestDate</text>
+<rect x="1240" y="950" width="310" height="144" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+<rect x="1240" y="950" width="310" height="36" fill="#1f4e79"/>
+<text x="1395.0" y="975" font-size="19" font-weight="bold" fill="#fff" text-anchor="middle">VacationTypes</text>
+<text x="1250" y="1007" font-size="14" font-weight="bold" fill="#1f4e79">PK</text>
+<text x="1302" y="1007" font-size="16" fill="#111" text-decoration="underline">VacationTypeID</text>
+<text x="1250" y="1032" font-size="14" font-weight="bold" fill="#1f4e79">UK</text>
+<text x="1302" y="1032" font-size="16" fill="#111">TypeName</text>
+<text x="1250" y="1057" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1302" y="1057" font-size="16" fill="#111">IsPaid</text>
+<text x="1250" y="1082" font-size="14" font-weight="bold" fill="#1f4e79"></text>
+<text x="1302" y="1082" font-size="16" fill="#111">MaxDaysPerYear</text>
+<rect x="1590" y="900" width="190" height="10" fill="none"/>
+<text x="60" y="1222" font-size="17" font-weight="bold">Нотація Crow’s Foot:</text>
+<line x1="60" y1="1260" x2="115" y2="1260" stroke="#333" stroke-width="2"/>
+<line x1="105" y1="1271" x2="105" y2="1249" stroke="#333" stroke-width="2"/>
+<line x1="96" y1="1271" x2="96" y2="1249" stroke="#333" stroke-width="2"/>
+<text x="125" y="1265" font-size="16">один (обов’язково)</text>
+<line x1="305" y1="1260" x2="360" y2="1260" stroke="#333" stroke-width="2"/>
+<line x1="349" y1="1271" x2="349" y2="1249" stroke="#333" stroke-width="2"/>
+<circle cx="333" cy="1260" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="370" y="1265" font-size="16">нуль або один</text>
+<line x1="550" y1="1260" x2="605" y2="1260" stroke="#333" stroke-width="2"/>
+<line x1="585" y1="1260" x2="605" y2="1272" stroke="#333" stroke-width="2"/>
+<line x1="585" y1="1260" x2="605" y2="1260" stroke="#333" stroke-width="2"/>
+<line x1="585" y1="1260" x2="605" y2="1248" stroke="#333" stroke-width="2"/>
+<circle cx="577" cy="1260" r="7" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="615" y="1265" font-size="16">нуль або багато</text>
+</svg>

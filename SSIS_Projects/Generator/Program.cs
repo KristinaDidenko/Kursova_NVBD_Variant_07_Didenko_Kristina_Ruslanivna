@@ -25,6 +25,17 @@ namespace HrEtlGenerator
             DataDir = Path.Combine(ProjectDir, "Data");
             Directory.CreateDirectory(Path.Combine(ProjectDir, "Checkpoints"));
 
+            if (args.Length > 1 && args[1] == "01")
+            {
+                var one = BuildDimDate();
+                StdNames.Apply(one);
+                app.SaveToXml(Path.Combine(ProjectDir, one.Name + ".dtsx"), one, null);
+                var ev1 = new Events();
+                var r1 = one.Validate(null, null, ev1, null);
+                Console.WriteLine("{0} {1} errors={2} warnings={3}", one.Name, r1, ev1.Errors, ev1.Warnings);
+                return r1 == DTSExecResult.Success ? 0 : 1;
+            }
+
             var packages = new List<Package>
             {
                 BuildDimDate(),
@@ -135,12 +146,16 @@ namespace HrEtlGenerator
             ConnectionManager oltp, dw;
             var p = NewPackage("01_DimDate", "Вимір «Календар»: генерація дат 2006–2026 і свята України з CSV-файлу", out oltp, out dw);
             Cf.Var(p, "DataFolder", DataDir);
+            string holidayDir = Path.Combine(DataDir, "Holidays_CSV");
+            string firstFile = Directory.GetFiles(holidayDir, "*.csv").OrderBy(x => x).First();
+            Cf.Var(p, "HolidayFile", firstFile);
+            Cf.Var(p, "FileRows", 0);
 
             // Flat File -> ukraine_holidays.csv
             ConnectionManager ff = p.Connections.Add("FLATFILE");
             ff.Name = "Holidays_CSV";
             ff.Description = "Державні свята України, UTF-8, роздільник ;";
-            ff.ConnectionString = Path.Combine(DataDir, "ukraine_holidays.csv");
+            ff.ConnectionString = firstFile;
             ff.Properties["Format"].SetValue(ff, "Delimited");
             ff.Properties["ColumnNamesInFirstDataRow"].SetValue(ff, true);
             ff.Properties["CodePage"].SetValue(ff, 65001);
@@ -159,25 +174,52 @@ namespace HrEtlGenerator
                 col.TextQualified = false;
                 ((RW.IDTSName100)col).Name = ffCols[i];
             }
-            ff.SetExpression("ConnectionString", "@[User::DataFolder] + \"\\\\ukraine_holidays.csv\"");
+            ff.SetExpression("ConnectionString", "@[User::HolidayFile]");
 
             var start = LogStart(p, dw);
             var seq = Cf.Seq(p, "Завантаження календаря", "Дати, атрибути календаря та державні свята");
             var gen = Cf.SqlTask(seq, "Генерація дат 2006–2026", dw,
                 "EXEC etl.usp_LoadDimDate @DateFrom = '2006-01-01', @DateTo = '2026-12-31';\nTRUNCATE TABLE stg.Holidays;");
 
-            var df = new Df(seq, p, "Свята з CSV у stg.Holidays", "Flat File Source -> Data Conversion -> OLE DB Destination");
+            var files = (ForEachLoop)seq.Executables.Add("STOCK:FOREACHLOOP");
+            files.Name = Cf.N("Цикл по файлах свят");
+            files.Description = "Foreach File Enumerator: усі CSV-файли папки Holidays_CSV (по одному на рік)";
+            ForEachEnumeratorInfo fileInfo = app.ForEachEnumeratorInfos.Cast<ForEachEnumeratorInfo>()
+                .First(x => x.Name.Contains("File"));
+            ForEachEnumeratorHost fh = fileInfo.CreateNew();
+            foreach (DtsProperty pr in fh.Properties)
+            {
+                Console.WriteLine("enum property " + pr.Name);
+                if (pr.Name == "Directory" || pr.Name == "Folder") pr.SetValue(fh, holidayDir);
+                if (pr.Name == "FileSpec") pr.SetValue(fh, "*.csv");
+            }
+            files.ForEachEnumerator = fh;
+            var fv = files.VariableMappings.Add();
+            fv.VariableName = "User::HolidayFile";
+            fv.ValueIndex = 0;
+
+            var df = new Df(files, p, "Свята з CSV у stg.Holidays", "Flat File Source -> Data Conversion -> OLE DB Destination; помилкові рядки -> etl.ErrorRows");
             var src = df.FlatFileSource("CSV: державні свята", ff);
             var conv = df.DataConversion("Перетворення типів", Df.Out(src),
                 "HolidayDate", "HolidayDateValue", ColType.Date,
                 "HolidayName", "HolidayNameUnicode", ColType.WStr(100));
-            var rc = df.RowCount("Кількість свят", Df.Out(conv), "User::RowsRead");
+            foreach (IDTSOutputColumn100 oc in Df.Out(conv).OutputColumnCollection)
+            {
+                oc.ErrorRowDisposition = DTSRowDisposition.RD_RedirectRow;
+                oc.TruncationRowDisposition = DTSRowDisposition.RD_RedirectRow;
+            }
+            var rc = df.RowCount("Кількість свят", Df.Out(conv), "User::FileRows");
             df.OleDbDestination("stg.Holidays", Df.Out(rc), dw, "[stg].[Holidays]",
                 Map("HolidayDateValue", "HolidayDate", "HolidayNameUnicode", "HolidayName"));
+            var bad = conv.OutputCollection.Cast<IDTSOutput100>().First(o => o.IsErrorOut);
+            df.ErrorSinkDirect(dw, "Holidays_CSV", "Помилка", bad, "[HolidayDate]", "Некоректна дата свята у CSV-файлі");
+
+            var total = Cf.SqlTask(seq, "Кількість завантажених свят", dw, "SELECT COUNT(*) AS Cnt FROM stg.Holidays;",
+                ResultSetType.ResultSetType_SingleRow, results: new[] { new[] { "Cnt", "User::RowsRead" } });
 
             var apply = Cf.SqlTask(seq, "Позначити свята у DimDate", dw, "EXEC etl.usp_ApplyHolidays;",
                 ResultSetType.ResultSetType_SingleRow, results: new[] { new[] { "UpdatedRows", "User::RowsUpdated" } });
-            Cf.Chain(seq, gen, df.Host, apply);
+            Cf.Chain(seq, gen, files, total, apply);
 
             var cnt = Cf.SqlTask(p, "Підрахунок рядків", dw, "SELECT COUNT(*) AS Cnt FROM dbo.DimDate;",
                 ResultSetType.ResultSetType_SingleRow, results: new[] { new[] { "Cnt", "User::RowsInserted" } });

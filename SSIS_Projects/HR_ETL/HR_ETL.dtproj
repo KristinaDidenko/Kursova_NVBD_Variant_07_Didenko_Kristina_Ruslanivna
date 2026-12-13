@@ -13,13 +13,13 @@
     <Manifest>
       <SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
         <SSIS:Properties>
-          <SSIS:Property SSIS:Name="ID">{5fa6f8a8-4145-4c89-9a60-37e1a22e9710}</SSIS:Property>
+          <SSIS:Property SSIS:Name="ID">{1321c973-21e4-4770-81b2-94dda8672e27}</SSIS:Property>
           <SSIS:Property SSIS:Name="Name">HR_ETL</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-          <SSIS:Property SSIS:Name="CreationDate">2026-12-12T02:22:40.5924330+02:00</SSIS:Property>
+          <SSIS:Property SSIS:Name="CreationDate">2026-12-13T23:33:02.1714463+02:00</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorName">Kursova NVBD</SSIS:Property>
           <SSIS:Property SSIS:Name="CreatorComputerName">LOCAL</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">ETL облік кадрів: HR_OLTP -&gt; HR_DW</SSIS:Property>
@@ -54,13 +54,13 @@
             </SSIS:PackageMetaData>
             <SSIS:PackageMetaData SSIS:Name="01_DimDate.dtsx">
               <SSIS:Properties>
-                <SSIS:Property SSIS:Name="ID">{3AEBA3BA-7555-407B-8DFB-FFAF407ED2A6}</SSIS:Property>
+                <SSIS:Property SSIS:Name="ID">{E47479D9-14CE-4FC6-B863-2632D054F064}</SSIS:Property>
                 <SSIS:Property SSIS:Name="Name">01_DimDate</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments"></SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{B3296A82-66E3-4B8E-9205-9F19B9DB694D}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{5DA421D5-B418-4DBA-A61E-AF1E2C580CCA}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">Вимір «Календар»: генерація дат 2006–2026 і свята України з CSV-файлу</SSIS:Property>
                 <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>

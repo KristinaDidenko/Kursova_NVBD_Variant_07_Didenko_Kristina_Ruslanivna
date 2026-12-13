@@ -45,6 +45,11 @@
           <AttributeID>DayType</AttributeID>
           <Name>Тип дня</Name>
         </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>WeekOfYear</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Тиждень року</Name>
+        </AttributeRelationship>
       </AttributeRelationships>
       <OrderBy>Key</OrderBy>
     </Attribute>
@@ -214,6 +219,22 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>WeekOfYear</ID>
+      <Name>Тиждень року</Name>
+      <Type>WeekOfYear</Type>
+      <EstimatedCount>53</EstimatedCount>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>WeekOfYear</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Key</OrderBy>
     </Attribute>
   </Attributes>
   <Hierarchies>
