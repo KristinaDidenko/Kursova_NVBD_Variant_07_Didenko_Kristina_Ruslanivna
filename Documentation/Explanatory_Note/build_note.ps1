@@ -2,7 +2,7 @@
 # Без Word / Python / pandoc: документ формується як OpenXML (System.IO.Compression).
 param(
     [string]$Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path,
-    [string]$Out  = (Join-Path $PSScriptRoot 'Poyasnyuvalna_zapyska_NVBD_Variant_07.docx')
+    [string]$Out  = (Join-Path $Root 'Звіт_Діденко_Крістіна_Русланівна.docx')
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
